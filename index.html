@@ -433,6 +433,26 @@ function getFoodImage(name) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           renderMenu();
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           updateCart();
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </script>
+                                                                                                                                                                                                       <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+  authDomain: "twilight-web-f7708.firebaseapp.com",
+  projectId: "twilight-web-f7708",
+  storageBucket: "twilight-web-f7708.firebasestorage.app",
+  messagingSenderId: "868211621618",
+  appId: "1:868211621618:web:6ab243b2fdcac22df11a6b"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Twilight Firebase Connected!");
+                                                                                                                                                                                                       </script>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </html>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
