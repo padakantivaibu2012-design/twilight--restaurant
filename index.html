@@ -433,10 +433,21 @@ function getFoodImage(name) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           renderMenu();
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           updateCart();
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </script>
-                                                                                                                                                                                                       <script type="module">
+                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
@@ -451,8 +462,17 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+window.submitTwilightOrder = async function(order) {
+  const docRef = await addDoc(collection(db, "orders"), {
+    items: order.items,
+    total: order.total,
+    status: "pending",
+    createdAt: serverTimestamp()
+  });
+
+  return docRef.id;
+};
+
 console.log("Twilight Firebase Connected!");
-                                                                                                                                                                                                       </script>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+</script>
+
