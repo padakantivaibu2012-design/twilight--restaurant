@@ -792,9 +792,7 @@ window.submitTwilightOrder = async function(order) {
 
       const existingCode = await getDoc(codeRef);
 
-      if (existingCode.exists()) {
-        continue;
-      }
+      if (existingCode.exists()) continue;
     }
 
     const orderData = {
@@ -806,19 +804,26 @@ window.submitTwilightOrder = async function(order) {
       createdAt: serverTimestamp()
     };
 
+    const trackingData = {
+      status: "pending",
+      updatedAt: serverTimestamp(),
+      items: order.items,
+      total: order.total,
+      orderType: order.orderType,
+      estimatedTime: "20–30 minutes"
+    };
+
     if (isTakeaway) {
       orderData.pickupCode = pickupCode;
+      trackingData.pickupCode = pickupCode;
     } else {
       orderData.tableNumber = order.tableNumber;
+      trackingData.tableNumber = order.tableNumber;
     }
 
     const batch = writeBatch(db);
 
-    batch.set(trackingRef, {
-      status: "pending",
-      updatedAt: serverTimestamp()
-    });
-
+    batch.set(trackingRef, trackingData);
     batch.set(orderRef, orderData);
 
     if (isTakeaway) {
@@ -839,10 +844,7 @@ window.submitTwilightOrder = async function(order) {
     } catch (error) {
       if (isTakeaway) {
         const checkAgain = await getDoc(codeRef);
-
-        if (checkAgain.exists()) {
-          continue;
-        }
+        if (checkAgain.exists()) continue;
       }
 
       throw error;
@@ -851,6 +853,8 @@ window.submitTwilightOrder = async function(order) {
 
   throw new Error("Could not generate a pickup code. Try again.");
 };
+      
+
   
 
 
