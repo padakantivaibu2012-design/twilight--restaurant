@@ -196,6 +196,75 @@
                                                                                                                                                                                                                                         </section>
 
                                                                                                                                                                                                                                         <section id="cart">
+                                                                                                                                                                                                                                          
+<section id="orderType" style="
+  padding:30px 16px;
+  text-align:center;
+  background:linear-gradient(135deg,#e0f7fa,#fff0e6);
+  border-radius:18px;
+  margin:20px 10px;">
+
+  <h2 style="color:#07545e;font-size:25px;">
+    How Would You Like to Order?
+  </h2>
+
+  <p style="color:#555;">
+    Choose your dining experience
+  </p>
+
+  <div id="tableInfo"></div>
+
+  <div style="
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:22px;">
+
+    <button onclick="selectOrderType('dine-in')"
+      style="
+      background:linear-gradient(135deg,#087e8b,#05b8a9);
+      color:white;
+      border:none;
+      border-radius:15px;
+      padding:22px 18px;
+      min-width:135px;
+      font-size:17px;
+      font-weight:bold;
+      box-shadow:0 5px 12px #087e8b55;">
+
+      🍽️<br><br>
+      DINE IN
+      <br>
+      <small>Enjoy at Twilight</small>
+    </button>
+
+    <button onclick="selectOrderType('takeaway')"
+      style="
+      background:linear-gradient(135deg,#ff7b36,#ffb347);
+      color:white;
+      border:none;
+      border-radius:15px;
+      padding:22px 18px;
+      min-width:135px;
+      font-size:17px;
+      font-weight:bold;
+      box-shadow:0 5px 12px #ff7b3655;">
+
+      🥡<br><br>
+      TAKEAWAY
+      <br>
+      <small>Pick up your order</small>
+    </button>
+
+  </div>
+
+  <p id="orderTypeNotice"
+    style="font-weight:bold;color:#07545e;margin-top:18px;">
+  </p>
+
+</section>
+                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                           <h2 class="section-title">Your Cart 🛒</h2>
                                                                                                                                                                                                                                             <div id="cartItems" class="empty">Your cart is empty.</div>
                                                                                                                                                                                                                                               <p class="total" id="total">Total: ₹0</p>
