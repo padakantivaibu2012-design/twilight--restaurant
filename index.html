@@ -513,6 +513,7 @@ function updateCart() {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+
 async function placeOrder() {
   const notice = document.getElementById("notice");
 
@@ -539,21 +540,34 @@ async function placeOrder() {
       0
     );
 
-    const orderId = await window.submitTwilightOrder({
+    const result = await window.submitTwilightOrder({
       items,
       total
     });
 
+    const trackingId = result.trackingId;
+    const pickupCode = result.pickupCode;
+
     notice.innerHTML = `
-  <h3>Order submitted successfully!</h3>
-  <p>Your tracking ID: ${orderId}</p>
-  <a href="track.html?id=${encodeURIComponent(orderId)}"
-     style="display:inline-block;padding:12px 20px;
-     background:#087e8b;color:white;text-decoration:none;
-     border-radius:8px;">
-     Track Your Order
-  </a>
-`;
+      <h3>Order submitted successfully!</h3>
+
+      <div style="background:#07545e;color:white;
+        padding:20px;border-radius:12px;margin:15px 0;">
+        <p>Your 5-digit pickup code</p>
+        <h1 style="font-size:38px;letter-spacing:8px;">
+          ${pickupCode}
+        </h1>
+        <p>Show this code at the Twilight counter
+        to collect your order.</p>
+      </div>
+
+      <a href="track.html?id=${encodeURIComponent(trackingId)}"
+         style="display:inline-block;padding:12px 20px;
+         background:#087e8b;color:white;text-decoration:none;
+         border-radius:8px;">
+         Track Your Order
+      </a>
+    `;
 
     cart = [];
     updateCart();
@@ -564,6 +578,7 @@ async function placeOrder() {
       "Order could not be submitted. Please try again.";
   }
 }
+                                                                                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
