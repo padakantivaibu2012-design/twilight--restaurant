@@ -393,31 +393,124 @@ function getFoodImage(name) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         updateCart();
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         }
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        function updateCart() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          const box=document.getElementById("cartItems");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            let total=0;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+function updateCart() {
+  const box = document.getElementById("cartItems");
+  let total = 0;
+  let quantity = 0;
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              if(!cart.length) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  box.innerHTML="Your cart is empty.";
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      box.className="empty";
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        } else {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            box.className="";
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                box.innerHTML=cart.map(item=>{
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      const f=foods[item.index];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            total+=f[1]*item.qty;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  return `<div class="cart-row">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <span>${f[0]}<br>₹${f[1]} × ${item.qty}</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <button onclick="changeQty(${item.index},-1)">−</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ${item.qty}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <button onclick="changeQty(${item.index},1)">+</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </div>`;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  }).join("");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+  if (!cart.length) {
+    box.innerHTML = "Your cart is empty.";
+    box.className = "empty";
+  } else {
+    box.className = "";
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      document.getElementById("total").innerText="Total: ₹"+total;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      }
+    box.innerHTML = cart.map(item => {
+      const f = foods[item.index];
+      total += f[1] * item.qty;
+      quantity += item.qty;
+
+      return `<div class="cart-row">
+        <span>${f[0]}<br>₹${f[1]} × ${item.qty}</span>
+        <span>
+          <button onclick="changeQty(${item.index},-1)">−</button>
+          ${item.qty}
+          <button onclick="changeQty(${item.index},1)">+</button>
+        </span>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("total").innerText =
+    "Total: ₹" + total;
+
+  // Create the sticky cart bar once
+  let sticky = document.getElementById("stickyCart");
+
+  if (!sticky) {
+    sticky = document.createElement("div");
+    sticky.id = "stickyCart";
+
+    sticky.innerHTML = `
+      <div>
+        <strong id="stickyQuantity">0 items</strong>
+        <div id="stickyAmount">₹0</div>
+      </div>
+      <button id="stickyViewCart">VIEW CART →</button>
+    `;
+
+    document.body.appendChild(sticky);
+
+    const style = document.createElement("style");
+    style.textContent = `
+      #stickyCart {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: #07545e;
+        color: white;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 9999;
+        box-shadow: 0 -3px 12px #0003;
+      }
+
+      #stickyCart button {
+        background: #ffd43b;
+        color: #222;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 18px;
+        font-weight: bold;
+      }
+
+      #stickyAmount {
+        font-size: 18px;
+        font-weight: bold;
+      }
+    `;
+    document.head.appendChild(style);
+
+    document.getElementById("stickyViewCart").onclick = () => {
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  }
+
+  sticky.style.display = cart.length ? "flex" : "none";
+
+  document.getElementById("stickyQuantity").innerText =
+    quantity + (quantity === 1 ? " item" : " items");
+
+  document.getElementById("stickyAmount").innerText =
+    "₹" + total;
+}
+  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
 async function placeOrder() {
