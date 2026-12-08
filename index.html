@@ -296,6 +296,47 @@
                                                                                                                                                                                                                                                                                                         </footer>
 
                                                                                                                                                                                                                                                                                                         <script>
+                                                                                                                                                                                                                                                                                                          
+let selectedOrderType = "";
+let tableNumber = null;
+
+// Identify the table from its QR code URL
+const urlParams = new URLSearchParams(window.location.search);
+const qrTable = urlParams.get("table");
+
+if (qrTable && /^[1-7]$/.test(qrTable)) {
+  tableNumber = Number(qrTable);
+  selectedOrderType = "dine-in";
+
+  document.getElementById("tableInfo").textContent =
+    "🍽️ Welcome! You are ordering from Table " + tableNumber;
+}
+
+function selectOrderType(type) {
+  const notice = document.getElementById("orderTypeNotice");
+
+  if (type === "dine-in") {
+    if (!tableNumber) {
+      selectedOrderType = "";
+      notice.textContent =
+        "Please scan your table QR code to identify your table.";
+      return;
+    }
+
+    selectedOrderType = "dine-in";
+    notice.textContent =
+      "🍽️ Dine-in selected — Table " + tableNumber;
+
+  } else {
+    selectedOrderType = "takeaway";
+    tableNumber = null;
+
+    document.getElementById("tableInfo").textContent = "";
+    notice.textContent =
+      "🥡 Takeaway selected! Your pickup code will appear after ordering.";
+  }
+}
+                                                                                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                                                                                         const foods = [
                                                                                                                                                                                                                                                                                                         ["Veg Manchow Soup",79,"Soups","Veg"],
                                                                                                                                                                                                                                                                                                         ["Chicken Manchow Soup",99,"Soups","Non-Veg"],
