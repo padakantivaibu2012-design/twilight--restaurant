@@ -575,7 +575,7 @@ async function placeOrder() {
   } catch (error) {
     console.error("Order error:", error);
     notice.innerText =
-      "Order could not be submitted. Please try again.";
+      notice.innerText = "Order failed: " + error.message;
   }
 }
                                                                                                                                                                                                                                                                                                           
