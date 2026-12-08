@@ -660,9 +660,9 @@ window.submitTwilightOrder = async function(order) {
       createdAt: serverTimestamp()
     });
 
-    batch.set(codeRef, {
-      reserved: true
-    });
+  batch.set(codeRef, {
+  orderId: orderRef.id
+});
 
     try {
       await batch.commit();
