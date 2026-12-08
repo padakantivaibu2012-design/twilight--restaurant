@@ -1,69 +1,293 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Twilight Kitchen Dashboard</title>
+<title>Twilight Kitchen</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-    font-family:Arial,sans-serif;
-      background:#f3f7f7;
-        color:#12383b;
-        }
-        header{
-          background:#07545e;
-            color:white;
-              padding:22px;
-                text-align:center;
-                }
-                header h1{margin:0}
-                header p{margin:8px 0 0}
-                main{padding:20px;max-width:900px;margin:auto}
-                h2{margin-top:25px}
-                .order{
-                  background:white;
-                    padding:18px;
-                      margin:15px 0;
-                        border-radius:12px;
-                          box-shadow:0 2px 8px #0001;
-                          }
-                          .order h3{margin-top:0}
-                          .status{font-weight:bold;color:#087e8b}
-                          button{
-                            background:#087e8b;
-                              color:white;
-                                border:0;
-                                  padding:12px 16px;
-                                    border-radius:8px;
-                                      margin:6px 5px 0 0;
-                                        font-size:15px;
-                                        }
-                                        .empty{
-                                          background:white;
-                                            padding:25px;
-                                              text-align:center;
-                                                border-radius:12px;
-                                                }
-                                                </style>
-                                                </head>
-                                                <body>
+* { box-sizing: border-box; }
 
-                                                <header>
-                                                  <h1>TWILIGHT KITCHEN</h1>
-                                                    <p>Good Food • Good Mood • Good Times</p>
-                                                    </header>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7f7;
+  color: #12383b;
+}
 
-                                                    <main>
-                                                      <h2>Kitchen Orders</h2>
-                                                        <div class="empty">
-                                                            <h3>No orders yet</h3>
-                                                                <p>New customer orders will appear here.</p>
-                                                                  </div>
-                                                                  </main>
+header {
+  background: #07545e;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
 
-                                                                  </body>
-                                                                  </html>
-                                                                    
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+.panel, .order {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+button {
+  background: #087e8b;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 6px 5px 0 0;
+  font-weight: bold;
+}
+
+button:disabled { opacity: .5; }
+
+.logout { background: #555; }
+
+.status {
+  color: #087e8b;
+  font-weight: bold;
+}
+
+.error { color: #c62828; }
+.hidden { display: none; }
+
+.item {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TWILIGHT KITCHEN</h1>
+  <p>Good Food • Good Mood • Good Times</p>
+</header>
+
+<main>
+
+<section id="login" class="panel">
+  <h2>Kitchen Admin Login</h2>
+  <input id="email" type="email"
+    placeholder="Admin email" autocomplete="username">
+
+  <input id="password" type="password"
+    placeholder="Admin password" autocomplete="current-password">
+
+  <button id="loginBtn">Login</button>
+  <p id="loginMessage" class="error"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="panel">
+    <h2>Kitchen Orders</h2>
+    <p id="connection">Connecting...</p>
+    <button id="logoutBtn" class="logout">Logout</button>
+  </div>
+
+  <div id="orders"></div>
+</section>
+
+</main>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  doc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+  authDomain: "twilight-web-f7708.firebaseapp.com",
+  projectId: "twilight-web-f7708",
+  storageBucket: "twilight-web-f7708.firebasestorage.app",
+  messagingSenderId: "868211621618",
+  appId: "1:868211621618:web:a75f55f26af3939ff11a6b",
+  measurementId: "G-2LXH9YJQRX"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginSection = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const ordersDiv = document.getElementById("orders");
+const connection = document.getElementById("connection");
+
+let unsubscribeOrders = null;
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  document.getElementById("loginMessage").textContent = "";
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    document.getElementById("loginMessage").textContent =
+      "Login failed: " + error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth, (user) => {
+
+  if (unsubscribeOrders) {
+    unsubscribeOrders();
+    unsubscribeOrders = null;
+  }
+
+  if (!user) {
+    loginSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    ordersDiv.innerHTML = "";
+    return;
+  }
+
+  loginSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  connection.textContent = "Loading orders...";
+
+  unsubscribeOrders = onSnapshot(
+    collection(db, "orders"),
+
+    (snapshot) => {
+      ordersDiv.innerHTML = "";
+
+      connection.textContent =
+        "Connected • " + snapshot.size + " orders";
+
+      if (snapshot.empty) {
+        ordersDiv.textContent = "No orders yet.";
+        return;
+      }
+
+      const docs = snapshot.docs.slice().sort((a, b) => {
+        const ta = a.data().createdAt?.toMillis?.() || 0;
+        const tb = b.data().createdAt?.toMillis?.() || 0;
+        return tb - ta;
+      });
+
+      docs.forEach((orderDoc) => {
+        const order = orderDoc.data();
+
+        const card = document.createElement("div");
+        card.className = "order";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Order #" + orderDoc.id;
+        card.appendChild(heading);
+
+        const customer = document.createElement("p");
+        customer.textContent =
+          "Customer: " + (order.name || "Not provided");
+        card.appendChild(customer);
+
+        const itemsTitle = document.createElement("h4");
+        itemsTitle.textContent = "Order Items";
+        card.appendChild(itemsTitle);
+
+        (order.items || []).forEach((item) => {
+          const line = document.createElement("div");
+          line.className = "item";
+          line.textContent =
+            (item.name || item.title || "Food item") +
+            " × " + (item.quantity || 1);
+          card.appendChild(line);
+        });
+
+        const total = document.createElement("h3");
+        total.textContent = "Total: ₹" + order.total;
+        card.appendChild(total);
+
+        const status = document.createElement("p");
+        status.className = "status";
+        status.textContent =
+          "Status: " + (order.status || "pending").toUpperCase();
+        card.appendChild(status);
+
+        const currentStatus = (order.status || "pending").toLowerCase();
+
+        const stages = [
+          { label: "ACCEPT", value: "accepted" },
+          { label: "PREPARING", value: "preparing" },
+          { label: "READY", value: "ready" }
+        ];
+
+        stages.forEach((stage) => {
+          const button = document.createElement("button");
+          button.textContent = stage.label;
+
+          button.disabled =
+            currentStatus === stage.value ||
+            currentStatus === "ready";
+
+          button.onclick = async () => {
+            button.disabled = true;
+
+            try {
+              await updateDoc(
+                doc(db, "orders", orderDoc.id),
+                { status: stage.value }
+              );
+            } catch (error) {
+              alert("Update failed: " + error.message);
+              button.disabled = false;
+            }
+          };
+
+          card.appendChild(button);
+        });
+
+        ordersDiv.appendChild(card);
+      });
+    },
+
+    (error) => {
+      connection.textContent =
+        "Firestore error: " + error.message;
+    }
+  );
+});
+
+</script>
+</body>
+</html>
