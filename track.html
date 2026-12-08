@@ -1,1 +1,164 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order | Twilight Restaurant</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f3fafa;
+  color: #07545e;
+}
+.container {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px #0001;
+}
+h1 { color: #087e8b; }
+input {
+  width: 90%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #087e8b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 25px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#message {
+  color: #555;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>TWILIGHT</h1>
+  <h3>Track Your Order</h3>
+
+  <p>Enter your order tracking code below.</p>
+
+  <input
+    type="text"
+    id="trackingCode"
+    placeholder="Enter tracking code"
+  >
+
+  <br>
+
+  <button id="trackButton" onclick="trackOrder()">
+    Track Order
+  </button>
+
+  <div id="message"></div>
+  <div id="result"></div>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+  authDomain: "twilight-web-f7708.firebaseapp.com",
+  projectId: "twilight-web-f7708",
+  storageBucket: "twilight-web-f7708.firebasestorage.app",
+  messagingSenderId: "868211621618",
+  appId: "1:868211621618:web:a75f55f26af3939ff11a6b",
+  measurementId: "G-2LXH9YJQRX"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let stopTracking = null;
+
+window.trackOrder = function() {
+  const code = document
+    .getElementById("trackingCode")
+    .value.trim();
+
+  const message = document.getElementById("message");
+  const result = document.getElementById("result");
+
+  if (!code) {
+    message.textContent = "Please enter your tracking code.";
+    result.textContent = "";
+    return;
+  }
+
+  if (stopTracking) {
+    stopTracking();
+    stopTracking = null;
+  }
+
+  message.textContent = "Checking your order...";
+  result.textContent = "";
+
+  const trackingRef = doc(db, "tracking", code);
+
+  stopTracking = onSnapshot(
+    trackingRef,
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        message.textContent = "Tracking code not found.";
+        result.textContent = "";
+        return;
+      }
+
+      const status = snapshot.data().status;
+
+      const statuses = {
+        pending: "Order received",
+        accepted: "Order accepted by kitchen",
+        preparing: "Your food is being prepared",
+        ready: "Your order is ready!",
+        completed: "Order completed"
+      };
+
+      message.textContent = "Live order status:";
+      result.textContent =
+        statuses[status] || "Status: " + status;
+    },
+    (error) => {
+      message.textContent =
+        "Unable to track order: " + error.message;
+      result.textContent = "";
+    }
+  );
+};
+
+</script>
+</body>
+</html>
+
