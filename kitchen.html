@@ -263,15 +263,30 @@ onAuthStateChanged(auth, (user) => {
           button.onclick = async () => {
             button.disabled = true;
 
-            try {
-              await updateDoc(
-                doc(db, "orders", orderDoc.id),
-                { status: stage.value }
-              );
-            } catch (error) {
-              alert("Update failed: " + error.message);
-              button.disabled = false;
-            }
+    
+try {
+  const orderData = orderDoc.data();
+
+  if (orderData.trackingId) {
+    await updateDoc(
+      doc(db, "tracking", orderData.trackingId),
+      {
+        status: stage.value,
+        updatedAt: serverTimestamp()
+      }
+    );
+  }
+
+  await updateDoc(
+    doc(db, "orders", orderDoc.id),
+    { status: stage.value }
+  );
+
+} catch (error) {
+  alert("Update failed: " + error.message);
+  button.disabled = false;
+}
+            
           };
 
           card.appendChild(button);
