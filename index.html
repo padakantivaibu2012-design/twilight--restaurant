@@ -767,16 +767,49 @@ window.submitTwilightOrder = async function(order) {
   const trackingRef = doc(collection(db, "tracking"));
   const orderRef = doc(collection(db, "orders"));
 
+  const isTakeaway = order.orderType === "takeaway";
+  const isDineIn = order.orderType === "dine-in";
+
+  if (!isTakeaway && !isDineIn) {
+    throw new Error("Invalid order type.");
+  }
+
+  if (isDineIn &&
+      ![1, 2, 3, 4, 5, 6, 7].includes(order.tableNumber)) {
+    throw new Error("Invalid table number.");
+  }
+
   for (let attempt = 0; attempt < 20; attempt++) {
-    const pickupCode = String(
-      Math.floor(10000 + Math.random() * 90000)
-    );
+    let pickupCode = null;
+    let codeRef = null;
 
-    const codeRef = doc(db, "pickupCodes", pickupCode);
-    const existingCode = await getDoc(codeRef);
+    if (isTakeaway) {
+      pickupCode = String(
+        Math.floor(10000 + Math.random() * 90000)
+      );
 
-    if (existingCode.exists()) {
-      continue;
+      codeRef = doc(db, "pickupCodes", pickupCode);
+
+      const existingCode = await getDoc(codeRef);
+
+      if (existingCode.exists()) {
+        continue;
+      }
+    }
+
+    const orderData = {
+      items: order.items,
+      total: order.total,
+      status: "pending",
+      trackingId: trackingRef.id,
+      orderType: order.orderType,
+      createdAt: serverTimestamp()
+    };
+
+    if (isTakeaway) {
+      orderData.pickupCode = pickupCode;
+    } else {
+      orderData.tableNumber = order.tableNumber;
     }
 
     const batch = writeBatch(db);
@@ -786,31 +819,30 @@ window.submitTwilightOrder = async function(order) {
       updatedAt: serverTimestamp()
     });
 
-    batch.set(orderRef, {
-      items: order.items,
-      total: order.total,
-      status: "pending",
-      trackingId: trackingRef.id,
-      pickupCode: pickupCode,
-      createdAt: serverTimestamp()
-    });
+    batch.set(orderRef, orderData);
 
-  batch.set(codeRef, {
-  orderId: orderRef.id
-});
+    if (isTakeaway) {
+      batch.set(codeRef, {
+        orderId: orderRef.id
+      });
+    }
 
     try {
       await batch.commit();
 
       return {
         trackingId: trackingRef.id,
-        pickupCode: pickupCode
+        pickupCode: pickupCode,
+        tableNumber: order.tableNumber
       };
-    } catch (error) {
-      const checkAgain = await getDoc(codeRef);
 
-      if (checkAgain.exists()) {
-        continue;
+    } catch (error) {
+      if (isTakeaway) {
+        const checkAgain = await getDoc(codeRef);
+
+        if (checkAgain.exists()) {
+          continue;
+        }
       }
 
       throw error;
@@ -820,6 +852,7 @@ window.submitTwilightOrder = async function(order) {
   throw new Error("Could not generate a pickup code. Try again.");
 };
   
+
 
 
 console.log("Twilight Firebase Connected!");
