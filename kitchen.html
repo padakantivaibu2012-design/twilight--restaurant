@@ -217,11 +217,26 @@ onAuthStateChanged(auth, (user) => {
         heading.textContent = "Order #" + orderDoc.id;
         card.appendChild(heading);
         const pickup = document.createElement("h2");
-pickup.textContent =
-  "PICKUP CODE: " + (order.pickupCode || "Not available");
-pickup.style.color = "#087e8b";
-pickup.style.fontSize = "26px";
-card.appendChild(pickup);
+if (order.orderType === "dine-in") {
+  const serviceType = document.createElement("h2");
+  serviceType.textContent =
+    "DINE-IN — TABLE " + order.tableNumber;
+  serviceType.style.color = "#087e8b";
+  serviceType.style.fontSize = "26px";
+  card.appendChild(serviceType);
+
+} else if (order.orderType === "takeaway") {
+  const serviceType = document.createElement("h2");
+  serviceType.textContent = "PARCEL ORDER";
+  serviceType.style.color = "#ff7b36";
+  serviceType.style.fontSize = "26px";
+  card.appendChild(serviceType);
+
+  const pickup = document.createElement("h3");
+  pickup.textContent =
+    "PICKUP CODE: " + (order.pickupCode || "Not available");
+  card.appendChild(pickup);
+}
 
         const customer = document.createElement("p");
         customer.textContent =
