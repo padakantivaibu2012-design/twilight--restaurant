@@ -629,21 +629,63 @@ const db = getFirestore(app);
 
 
 window.submitTwilightOrder = async function(order) {
-  const trackingRef = await addDoc(collection(db, "tracking"), {
-    status: "pending",
-    updatedAt: serverTimestamp()
-  });
+  const trackingRef = doc(collection(db, "tracking"));
+  const orderRef = doc(collection(db, "orders"));
 
-  await addDoc(collection(db, "orders"), {
-    items: order.items,
-    total: order.total,
-    status: "pending",
-    trackingId: trackingRef.id,
-    createdAt: serverTimestamp()
-  });
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const pickupCode = String(
+      Math.floor(10000 + Math.random() * 90000)
+    );
 
-  return trackingRef.id;
+    const codeRef = doc(db, "pickupCodes", pickupCode);
+    const existingCode = await getDoc(codeRef);
+
+    if (existingCode.exists()) {
+      continue;
+    }
+
+    const batch = writeBatch(db);
+
+    batch.set(trackingRef, {
+      status: "pending",
+      updatedAt: serverTimestamp()
+    });
+
+    batch.set(orderRef, {
+      items: order.items,
+      total: order.total,
+      status: "pending",
+      trackingId: trackingRef.id,
+      pickupCode: pickupCode,
+      createdAt: serverTimestamp()
+    });
+
+    batch.set(codeRef, {
+      reserved: true
+    });
+
+    try {
+      await batch.commit();
+
+      return {
+        trackingId: trackingRef.id,
+        pickupCode: pickupCode
+      };
+    } catch (error) {
+      const checkAgain = await getDoc(codeRef);
+
+      if (checkAgain.exists()) {
+        continue;
+      }
+
+      throw error;
+    }
+  }
+
+  throw new Error("Could not generate a pickup code. Try again.");
 };
+  
+
 
 console.log("Twilight Firebase Connected!");
 </script>
