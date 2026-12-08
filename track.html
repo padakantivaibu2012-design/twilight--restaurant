@@ -1,81 +1,242 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Track Order | Twilight Restaurant</title>
+<title>Track Your Order | Twilight</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  padding: 20px;
   font-family: Arial, sans-serif;
-  background: #f3fafa;
-  color: #07545e;
+  background: #f3f7f5;
+  color: #173d40;
 }
-.container {
-  max-width: 450px;
-  margin: 50px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 15px;
+
+header {
+  background: linear-gradient(135deg,#064b54,#087e8b);
+  color: white;
   text-align: center;
-  box-shadow: 0 4px 15px #0001;
+  padding: 30px 15px;
 }
-h1 { color: #087e8b; }
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+header p {
+  color: #d4eeee;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 22px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 17px;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px #064b5412;
+}
+
+.tag {
+  display: inline-block;
+  background: #e1f5ed;
+  color: #16845a;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.estimate {
+  background: linear-gradient(135deg,#fff0e5,#fff9f2);
+  border: 1px solid #ffdfc8;
+}
+
+.estimate h2 {
+  color: #ed7835;
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+h2 { color: #07545e; }
+
+.food {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.food small {
+  display: block;
+  color: #777;
+  margin-top: 5px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.total strong {
+  font-size: 25px;
+  color: #087e8b;
+}
+
+.special {
+  background: linear-gradient(135deg,#07545e,#087e8b);
+  color: white;
+  text-align: center;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.special h2 {
+  color: white;
+  font-size: 34px;
+  margin: 10px 0;
+  letter-spacing: 5px;
+}
+
+.progress {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.dot {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e5eaea;
+  color: #777;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.dot.done {
+  background: #087e8b;
+  color: white;
+}
+
+.progress p {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.progress small {
+  color: #888;
+}
+
 input {
-  width: 90%;
-  padding: 13px;
-  margin: 12px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
   font-size: 16px;
+  margin: 10px 0;
 }
+
 button {
-  padding: 13px 22px;
-  border: none;
-  border-radius: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
   background: #087e8b;
   color: white;
   font-size: 16px;
-  cursor: pointer;
-}
-#result {
-  margin-top: 25px;
-  font-size: 17px;
   font-weight: bold;
 }
+
 #message {
+  text-align: center;
+  margin: 12px 0;
   color: #555;
-  font-size: 14px;
+}
+
+.hidden { display: none; }
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  font-size: 13px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
   <h1>TWILIGHT</h1>
-  <h3>Track Your Order</h3>
+  <p>GOOD FOOD • GOOD MOOD • GOOD TIMES</p>
+  <span class="tag">YOUR ORDER TRACKER</span>
+</header>
 
-  <p>Enter your order tracking code below.</p>
+<div class="container">
 
-  <input
-    type="text"
-    id="trackingCode"
-    placeholder="Enter tracking code"
-  >
+  <div class="card" id="searchCard">
+    <h2>Track your order</h2>
+    <p>Enter your tracking code to see your order details.</p>
+    <input id="trackingCode" placeholder="Enter tracking code">
+    <button id="trackButton">Track My Order</button>
+    <div id="message"></div>
+  </div>
 
-  <br>
+  <div id="orderDetails" class="hidden">
 
-  <button id="trackButton" onclick="trackOrder()">
-    Track Order
-  </button>
+    <div class="card">
+      <span class="tag">ORDER CONFIRMED</span>
+      <h2>Your order is being taken care of.</h2>
+      <p id="orderNumber"></p>
+    </div>
 
-  <div id="message"></div>
-  <div id="result"></div>
+    <div class="card estimate">
+      <small>ESTIMATED PREPARATION TIME</small>
+      <h2 id="estimatedTime">20–30 minutes</h2>
+      <p>We'll update your order as the kitchen prepares it.</p>
+    </div>
+
+    <div class="card">
+      <h2>Your delicious choices</h2>
+      <div id="foodList"></div>
+      <div class="total">
+        <strong>Total amount</strong>
+        <strong id="totalAmount">₹0</strong>
+      </div>
+    </div>
+
+    <div id="specialDetails" class="special hidden"></div>
+
+    <div class="card">
+      <h2>Order progress</h2>
+      <div id="progressList"></div>
+      <p id="liveStatus"></p>
+    </div>
+
+  </div>
 </div>
+
+<footer>
+  Thank you for choosing Twilight Restaurant.
+</footer>
 
 <script type="module">
 
@@ -102,68 +263,157 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 let stopTracking = null;
-window.trackOrder = function() {
+
+const statuses = [
+  { value: "pending", label: "Order received" },
+  { value: "accepted", label: "Order accepted" },
+  { value: "preparing", label: "Preparing your food" },
+  { value: "ready", label: "Ready for pickup / serving" },
+  { value: "completed", label: "Order completed" }
+];
+
+function showProgress(status) {
+  const current = statuses.findIndex(s => s.value === status);
+  const list = document.getElementById("progressList");
+  list.innerHTML = "";
+
+  statuses.forEach((stage, index) => {
+    const row = document.createElement("div");
+    row.className = "progress";
+
+    const dot = document.createElement("div");
+    dot.className = "dot" + (index <= current ? " done" : "");
+    dot.textContent = index <= current ? "✓" : (index + 1);
+
+    const info = document.createElement("div");
+    const title = document.createElement("p");
+    title.textContent = stage.label;
+    info.appendChild(title);
+
+    if (index === current) {
+      const note = document.createElement("small");
+      note.textContent = "Current status";
+      info.appendChild(note);
+    }
+
+    row.appendChild(dot);
+    row.appendChild(info);
+    list.appendChild(row);
+  });
+
+  document.getElementById("liveStatus").textContent =
+    "Current status: " +
+    (statuses[current]?.label || status);
+}
+
+function displayOrder(data, trackingId) {
+  document.getElementById("orderDetails").classList.remove("hidden");
+  document.getElementById("orderNumber").textContent =
+    "Tracking ID: " + trackingId;
+
+  document.getElementById("estimatedTime").textContent =
+    data.estimatedTime || "20–30 minutes";
+
+  const foodList = document.getElementById("foodList");
+  foodList.innerHTML = "";
+
+  (data.items || []).forEach(item => {
+    const line = document.createElement("div");
+    line.className = "food";
+
+    const name = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = item.name || item.title || "Food item";
+    const quantity = document.createElement("small");
+    quantity.textContent = "Quantity: " + (item.quantity || 1);
+
+    name.appendChild(title);
+    name.appendChild(quantity);
+
+    const price = document.createElement("strong");
+    price.textContent =
+      "₹" + (Number(item.price || 0) * Number(item.quantity || 1));
+
+    line.appendChild(name);
+    line.appendChild(price);
+    foodList.appendChild(line);
+  });
+
+  document.getElementById("totalAmount").textContent =
+    "₹" + (data.total || 0);
+
+  const special = document.getElementById("specialDetails");
+  special.classList.remove("hidden");
+
+  if (data.orderType === "takeaway") {
+    special.innerHTML = "";
+    const label = document.createElement("p");
+    label.textContent = "YOUR PICKUP CODE";
+    const code = document.createElement("h2");
+    code.textContent = data.pickupCode || "Unavailable";
+    const note = document.createElement("p");
+    note.textContent = "Show this code at the Twilight counter.";
+    special.append(label, code, note);
+  } else {
+    special.innerHTML = "";
+    const label = document.createElement("p");
+    label.textContent = "YOUR TABLE NUMBER";
+    const number = document.createElement("h2");
+    number.textContent = "TABLE " + (data.tableNumber || "");
+    const note = document.createElement("p");
+    note.textContent = "Your food will be served at your table.";
+    special.append(label, number, note);
+  }
+
+  showProgress(data.status || "pending");
+}
+
+function trackOrder() {
   const code =
     new URLSearchParams(window.location.search).get("id") ||
     document.getElementById("trackingCode").value.trim();
 
   const message = document.getElementById("message");
-  const result = document.getElementById("result");
 
   if (!code) {
     message.textContent = "Please enter your tracking code.";
-    result.textContent = "";
     return;
   }
 
-  if (stopTracking) {
-    stopTracking();
-    stopTracking = null;
-  }
+  if (stopTracking) stopTracking();
 
-  message.textContent = "Checking your order...";
-  result.textContent = "";
-
-  const trackingRef = doc(db, "tracking", code);
+  message.textContent = "Loading your order...";
+  document.getElementById("orderDetails").classList.add("hidden");
 
   stopTracking = onSnapshot(
-    trackingRef,
-    (snapshot) => {
+    doc(db, "tracking", code),
+
+    snapshot => {
       if (!snapshot.exists()) {
-        message.textContent = "Tracking code not found.";
-        result.textContent = "";
+        message.textContent = "Order not found. Please check your tracking code.";
+        document.getElementById("orderDetails").classList.add("hidden");
         return;
       }
 
-      const status = snapshot.data().status;
-
-      const statuses = {
-        pending: "Order received",
-        accepted: "Order accepted by kitchen",
-        preparing: "Your food is being prepared",
-        ready: "Your order is ready!",
-        completed: "Order completed"
-      };
-
-      message.textContent = "Live order status:";
-      result.textContent =
-        statuses[status] || "Status: " + status;
+      message.textContent = "Your order is updating live.";
+      displayOrder(snapshot.data(), code);
     },
-    (error) => {
-      message.textContent =
-        "Unable to track order: " + error.message;
-      result.textContent = "";
+
+    error => {
+      message.textContent = "Tracking error: " + error.message;
     }
   );
-};
-const orderIdFromUrl =
-  new URLSearchParams(window.location.search).get("id");
+}
 
-if (orderIdFromUrl) {
-  document.getElementById("trackingCode").value = orderIdFromUrl;
-  window.trackOrder();
-        }
+document.getElementById("trackButton").onclick = trackOrder;
+
+const orderId = new URLSearchParams(window.location.search).get("id");
+
+if (orderId) {
+  document.getElementById("trackingCode").value = orderId;
+  trackOrder();
+}
+
 </script>
 </body>
 </html>
-
