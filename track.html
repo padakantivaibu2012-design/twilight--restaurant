@@ -156,7 +156,13 @@ window.trackOrder = function() {
     }
   );
 };
+const orderIdFromUrl =
+  new URLSearchParams(window.location.search).get("id");
 
+if (orderIdFromUrl) {
+  document.getElementById("trackingCode").value = orderIdFromUrl;
+  window.trackOrder();
+        }
 </script>
 </body>
 </html>
