@@ -506,15 +506,22 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+
 window.submitTwilightOrder = async function(order) {
-  const docRef = await addDoc(collection(db, "orders"), {
+  const trackingRef = await addDoc(collection(db, "tracking"), {
+    status: "pending",
+    updatedAt: serverTimestamp()
+  });
+
+  await addDoc(collection(db, "orders"), {
     items: order.items,
     total: order.total,
     status: "pending",
+    trackingId: trackingRef.id,
     createdAt: serverTimestamp()
   });
 
-  return docRef.id;
+  return trackingRef.id;
 };
 
 console.log("Twilight Firebase Connected!");
