@@ -599,6 +599,95 @@ function updateCart() {
     "₹" + total;
 }
   
+async function placeOrder() {
+  const notice = document.getElementById("notice");
+
+  if (!cart.length) {
+    notice.innerText = "Please add food to your cart first.";
+    return;
+  }
+
+  if (!selectedOrderType) {
+    notice.innerText = "Please select Dine In or Takeaway first.";
+    return;
+  }
+
+  if (selectedOrderType === "dine-in" && !tableNumber) {
+    notice.innerText = "Please scan your table QR code first.";
+    return;
+  }
+
+  notice.innerText = "Sending your order...";
+
+  try {
+    const items = cart.map(item => {
+      const food = foods[item.index];
+
+      return {
+        name: food[0],
+        price: food[1],
+        quantity: item.qty
+      };
+    });
+
+    const total = items.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+
+    const result = await window.submitTwilightOrder({
+      items,
+      total,
+      orderType: selectedOrderType,
+      tableNumber: selectedOrderType === "dine-in"
+        ? tableNumber
+        : null
+    });
+
+    const trackingId = result.trackingId;
+
+    let confirmation = `
+      <h3>Order submitted successfully!</h3>
+    `;
+
+    if (selectedOrderType === "takeaway") {
+      confirmation += `
+        <div style="background:#07545e;color:white;
+          padding:20px;border-radius:12px;margin:15px 0;">
+          <p>Your 5-digit pickup code</p>
+          <h1 style="font-size:38px;letter-spacing:8px;">
+            ${result.pickupCode}
+          </h1>
+          <p>Show this code at the Twilight counter.</p>
+        </div>
+      `;
+    } else {
+      confirmation += `
+        <h2>🍽️ Table ${tableNumber}</h2>
+        <p>Your order will be served at your table.</p>
+      `;
+    }
+
+    confirmation += `
+      <a href="track.html?id=${encodeURIComponent(trackingId)}"
+         style="display:inline-block;padding:12px 20px;
+         background:#087e8b;color:white;text-decoration:none;
+         border-radius:8px;">
+         Track Your Order
+      </a>
+    `;
+
+    notice.innerHTML = confirmation;
+
+    cart = [];
+    updateCart();
+
+  } catch (error) {
+    console.error("Order error:", error);
+    notice.innerText = "Order failed: " + error.message;
+  }
+                }
+      
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
@@ -624,70 +713,6 @@ function updateCart() {
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
 
-async function placeOrder() {
-  const notice = document.getElementById("notice");
-
-  if (!cart.length) {
-    notice.innerText = "Please add food to your cart first.";
-    return;
-  }
-
-  notice.innerText = "Sending your order...";
-
-  try {
-    const items = cart.map(item => {
-      const food = foods[item.index];
-
-      return {
-        name: food[0],
-        price: food[1],
-        quantity: item.qty
-      };
-    });
-
-    const total = items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
-
-    const result = await window.submitTwilightOrder({
-      items,
-      total
-    });
-
-    const trackingId = result.trackingId;
-    const pickupCode = result.pickupCode;
-
-    notice.innerHTML = `
-      <h3>Order submitted successfully!</h3>
-
-      <div style="background:#07545e;color:white;
-        padding:20px;border-radius:12px;margin:15px 0;">
-        <p>Your 5-digit pickup code</p>
-        <h1 style="font-size:38px;letter-spacing:8px;">
-          ${pickupCode}
-        </h1>
-        <p>Show this code at the Twilight counter
-        to collect your order.</p>
-      </div>
-
-      <a href="track.html?id=${encodeURIComponent(trackingId)}"
-         style="display:inline-block;padding:12px 20px;
-         background:#087e8b;color:white;text-decoration:none;
-         border-radius:8px;">
-         Track Your Order
-      </a>
-    `;
-
-    cart = [];
-    updateCart();
-
-  } catch (error) {
-    console.error("Order error:", error);
-    notice.innerText =
-      notice.innerText = "Order failed: " + error.message;
-  }
-}
                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
