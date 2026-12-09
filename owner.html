@@ -333,11 +333,36 @@ displayTopItems("todayTopItems", countItems(todayCompleted));
 displayTopItems("monthTopItems", countItems(monthCompleted));
     
 
-    document.getElementById("summary").textContent =
-      `${datedOrders.length} orders received today. ` +
-      `${todayCompleted.length} completed orders. ` +
-      `${datedOrders.filter(o => o.status === "pending").length} pending orders. ` +
-      `${datedOrders.filter(o => o.status === "cancelled").length} cancelled orders.`;
+
+const todayPending = datedOrders.filter(
+  o => (o.status || "").toLowerCase() === "pending"
+).length;
+
+const todayCompletedCount = datedOrders.filter(
+  o => (o.status || "").toLowerCase() === "completed"
+).length;
+
+const todayCancelled = datedOrders.filter(
+  o => (o.status || "").toLowerCase() === "cancelled"
+).length;
+
+const todayDineIn = datedOrders.filter(
+  o => o.orderType === "dine-in"
+).length;
+
+const todayTakeaway = datedOrders.filter(
+  o => o.orderType === "takeaway"
+).length;
+
+document.getElementById("reportTotal").textContent = datedOrders.length;
+document.getElementById("reportCompleted").textContent = todayCompletedCount;
+document.getElementById("reportPending").textContent = todayPending;
+document.getElementById("reportCancelled").textContent = todayCancelled;
+document.getElementById("reportDineIn").textContent = todayDineIn;
+document.getElementById("reportTakeaway").textContent = todayTakeaway;
+document.getElementById("reportSales").textContent =
+  "₹" + sum(todayCompleted).toFixed(0);
+    
   }
 </script>
 
