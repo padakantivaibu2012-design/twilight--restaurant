@@ -280,6 +280,7 @@ if (order.orderType === "dine-in") {
           button.textContent = stage.label;
 
           button.disabled =
+            currentStatus === stage.value ||
             currentStatus === "ready" ||
 currentStatus === "completed";
 
