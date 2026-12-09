@@ -248,10 +248,44 @@
     document.getElementById("bestItem").textContent =
       ranked.length ? ranked[0][0] : "—";
 
-    document.getElementById("itemList").innerHTML =
-      ranked.slice(0, 5).map(([name, qty]) =>
-        `<li>${name} — ${qty} sold</li>`
-      ).join("") || "<li>No completed sales yet.</li>";
+    
+function countItems(orderList) {
+  const counts = {};
+
+  orderList.forEach(order => {
+    (order.items || []).forEach(item => {
+      const name = item.name || item.title || "Unknown item";
+      counts[name] = (counts[name] || 0) +
+        Number(item.quantity || 1);
+    });
+  });
+
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+}
+
+function displayTopItems(elementId, ranking) {
+  const list = document.getElementById(elementId);
+  list.innerHTML = "";
+
+  if (!ranking.length) {
+    const li = document.createElement("li");
+    li.textContent = "No completed sales yet.";
+    list.appendChild(li);
+    return;
+  }
+
+  ranking.forEach(([name, quantity]) => {
+    const li = document.createElement("li");
+    li.textContent = `${name} — ${quantity} sold`;
+    list.appendChild(li);
+  });
+}
+
+displayTopItems("todayTopItems", countItems(todayCompleted));
+displayTopItems("monthTopItems", countItems(monthCompleted));
+    
 
     document.getElementById("summary").textContent =
       `${datedOrders.length} orders received today. ` +
