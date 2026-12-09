@@ -240,8 +240,12 @@
     stopListening = onSnapshot(
       collection(db, "orders"),
       snapshot => {
-        const orders = snapshot.docs.map(doc => doc.data());
-        showReport(orders);
+        
+const orders = snapshot.docs.map(doc => doc.data());
+
+showReport(orders);
+displayOrderHistory(orders);
+        
       },
       error => {
         document.getElementById("summary").textContent =
