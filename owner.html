@@ -285,7 +285,7 @@ function displayOrderHistory(orders) {
 
   const filteredOrders = orders.filter(order => {
     if (!order.createdAt?.toDate) return false;
-
+if (order.orderType !== activeHistoryType) return false;
     const date = order.createdAt.toDate();
 
     const orderDate = date.toLocaleDateString("en-CA", {
