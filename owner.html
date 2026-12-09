@@ -242,10 +242,14 @@ let latestOrders = [];
       collection(db, "orders"),
       snapshot => {
         
+
 const orders = snapshot.docs.map(doc => doc.data());
+
+latestOrders = orders;
 
 showReport(orders);
 displayOrderHistory(orders);
+        
         
       },
       error => {
