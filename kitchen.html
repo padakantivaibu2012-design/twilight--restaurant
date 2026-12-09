@@ -268,11 +268,12 @@ if (order.orderType === "dine-in") {
 
         const currentStatus = (order.status || "pending").toLowerCase();
 
-        const stages = [
-          { label: "ACCEPT", value: "accepted" },
-          { label: "PREPARING", value: "preparing" },
-          { label: "READY", value: "ready" }
-        ];
+      const stages = [
+  { label: "ACCEPT", value: "accepted" },
+  { label: "PREPARING", value: "preparing" },
+  { label: "READY", value: "ready" },
+  { label: "COMPLETED", value: "completed" }
+];
 
         stages.forEach((stage) => {
           const button = document.createElement("button");
