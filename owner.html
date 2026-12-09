@@ -249,6 +249,87 @@
       }
     );
   });
+  
+function displayOrderHistory(orders) {
+  const container = document.getElementById("orderHistory");
+  const filter = document.getElementById("historyFilter").value;
+
+  const now = new Date();
+
+  const today = now.toLocaleDateString("en-CA", {
+    timeZone: "Asia/Kolkata"
+  });
+
+  const month = today.slice(0, 7);
+
+  const filteredOrders = orders.filter(order => {
+    if (!order.createdAt?.toDate) return false;
+
+    const date = order.createdAt.toDate();
+
+    const orderDate = date.toLocaleDateString("en-CA", {
+      timeZone: "Asia/Kolkata"
+    });
+
+    if (filter === "today") return orderDate === today;
+
+    if (filter === "month") {
+      return orderDate.slice(0, 7) === month;
+    }
+
+    if (filter === "week") {
+      const start = new Date(now);
+      start.setDate(now.getDate() - 6);
+
+      return date >= start && orderDate <= today;
+    }
+
+    return true;
+  });
+
+  container.innerHTML = "";
+
+  if (!filteredOrders.length) {
+    container.textContent = "No orders found for this period.";
+    return;
+  }
+
+  filteredOrders.sort((a, b) =>
+    b.createdAt.toDate() - a.createdAt.toDate()
+  );
+
+  filteredOrders.forEach(order => {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "padding:14px; margin-bottom:12px; border:1px solid #dce8e5; border-radius:10px; background:#f8fbfa;";
+
+    const date = order.createdAt.toDate();
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      order.orderType === "dine-in"
+        ? "Dine-in — Table " + (order.tableNumber || "N/A")
+        : "Takeaway Order";
+
+    const details = document.createElement("p");
+    details.textContent =
+      date.toLocaleString("en-IN") +
+      " | " + (order.status || "pending").toUpperCase();
+
+    const items = document.createElement("p");
+    items.textContent = (order.items || []).map(item =>
+      item.name + " × " + (item.quantity || 1)
+    ).join(", ");
+
+    const total = document.createElement("strong");
+    total.textContent = "Total: ₹" + Number(order.total || 0);
+
+    card.append(heading, details, items, total);
+    container.appendChild(card);
+  });
+                     }
+                      
 
   function showReport(orders) {
     const now = new Date();
