@@ -221,6 +221,7 @@
     () => signOut(auth);
 
   let stopListening = null;
+let latestOrders = [];
 
   onAuthStateChanged(auth, user => {
     if (stopListening) {
