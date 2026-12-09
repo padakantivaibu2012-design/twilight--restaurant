@@ -355,6 +355,30 @@ document.getElementById("historyFilter").addEventListener("change", () => {
   displayOrderHistory(latestOrders);
 });
   
+document.getElementById("dineInTab").addEventListener("click", () => {
+  activeHistoryType = "dine-in";
+
+  document.getElementById("dineInTab").style.background = "#07545e";
+  document.getElementById("dineInTab").style.color = "white";
+
+  document.getElementById("takeawayTab").style.background = "#edf5f2";
+  document.getElementById("takeawayTab").style.color = "#07545e";
+
+  displayOrderHistory(latestOrders);
+});
+
+document.getElementById("takeawayTab").addEventListener("click", () => {
+  activeHistoryType = "takeaway";
+
+  document.getElementById("takeawayTab").style.background = "#07545e";
+  document.getElementById("takeawayTab").style.color = "white";
+
+  document.getElementById("dineInTab").style.background = "#edf5f2";
+  document.getElementById("dineInTab").style.color = "#07545e";
+
+  displayOrderHistory(latestOrders);
+});
+  
 
   function showReport(orders) {
     const now = new Date();
