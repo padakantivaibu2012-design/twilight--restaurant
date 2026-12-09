@@ -1,1 +1,261 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twilight | Owner Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f7f3e9;
+      color: #173d3b;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #123f3c;
+      color: white;
+      padding: 22px;
+      border-radius: 14px;
+    }
+    h1 { margin: 0 0 6px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+    .value {
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+    .muted { color: #687b78; font-size: 13px; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #e97836;
+      color: white;
+      border: 0;
+      font-weight: bold;
+    }
+    #dashboard { display: none; }
+    #message { margin-top: 12px; color: #b33; }
+    li { margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TWILIGHT</h1>
+  <div>Owner Dashboard</div>
+  <p>Good Food • Good Mood • Good Times</p>
+</header>
+
+<section id="login" class="card" style="margin-top:20px">
+  <h2>Owner Login</h2>
+  <input id="email" type="email" placeholder="Admin email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginButton">Login</button>
+  <p id="message"></p>
+</section>
+
+<main id="dashboard">
+  <div class="grid">
+    <div class="card">
+      <div class="muted">Today's completed sales</div>
+      <div class="value" id="todaySales">₹0</div>
+    </div>
+    <div class="card">
+      <div class="muted">This month's completed sales</div>
+      <div class="value" id="monthSales">₹0</div>
+    </div>
+    <div class="card">
+      <div class="muted">Today's orders</div>
+      <div class="value" id="todayOrders">0</div>
+    </div>
+    <div class="card">
+      <div class="muted">Best-selling item</div>
+      <div class="value" id="bestItem">—</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Today's Business Summary</h2>
+    <p id="summary">Loading report...</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Best-selling Items</h2>
+    <ol id="itemList"></ol>
+  </div>
+
+  <button id="logoutButton" style="margin-top:20px">Logout</button>
+</main>
+
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth, signInWithEmailAndPassword,
+    onAuthStateChanged, signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore, collection, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+    authDomain: "twilight-web-f7708.firebaseapp.com",
+    projectId: "twilight-web-f7708",
+    storageBucket: "twilight-web-f7708.firebasestorage.app",
+    messagingSenderId: "868211621618",
+    appId: "1:868211621618:web:6ab243b2fdcac22df11a6b"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const login = document.getElementById("login");
+  const dashboard = document.getElementById("dashboard");
+  const message = document.getElementById("message");
+
+  document.getElementById("loginButton").onclick = async () => {
+    message.textContent = "";
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        document.getElementById("email").value.trim(),
+        document.getElementById("password").value
+      );
+    } catch (error) {
+      message.textContent = "Login failed: " + error.message;
+    }
+  };
+
+  document.getElementById("logoutButton").onclick =
+    () => signOut(auth);
+
+  let stopListening = null;
+
+  onAuthStateChanged(auth, user => {
+    if (stopListening) {
+      stopListening();
+      stopListening = null;
+    }
+
+    if (!user) {
+      login.style.display = "block";
+      dashboard.style.display = "none";
+      return;
+    }
+
+    login.style.display = "none";
+    dashboard.style.display = "block";
+
+    stopListening = onSnapshot(
+      collection(db, "orders"),
+      snapshot => {
+        const orders = snapshot.docs.map(doc => doc.data());
+        showReport(orders);
+      },
+      error => {
+        document.getElementById("summary").textContent =
+          "Could not load orders: " + error.message;
+      }
+    );
+  });
+
+  function showReport(orders) {
+    const now = new Date();
+    const today = now.toLocaleDateString("en-CA", {
+      timeZone: "Asia/Kolkata"
+    });
+    const month = today.slice(0, 7);
+
+    const datedOrders = orders.filter(order => {
+      if (!order.createdAt?.toDate) return false;
+      const date = order.createdAt.toDate();
+      return date.toLocaleDateString("en-CA", {
+        timeZone: "Asia/Kolkata"
+      }) === today;
+    });
+
+    const completed = orders.filter(order =>
+      order.status === "completed" && order.createdAt?.toDate
+    );
+
+    const todayCompleted = completed.filter(order =>
+      order.createdAt.toDate().toLocaleDateString("en-CA", {
+        timeZone: "Asia/Kolkata"
+      }) === today
+    );
+
+    const monthCompleted = completed.filter(order =>
+      order.createdAt.toDate().toLocaleDateString("en-CA", {
+        timeZone: "Asia/Kolkata"
+      }).slice(0, 7) === month
+    );
+
+    const sum = list => list.reduce(
+      (total, order) => total + Number(order.total || 0), 0
+    );
+
+    document.getElementById("todaySales").textContent =
+      "₹" + sum(todayCompleted).toFixed(0);
+
+    document.getElementById("monthSales").textContent =
+      "₹" + sum(monthCompleted).toFixed(0);
+
+    document.getElementById("todayOrders").textContent =
+      datedOrders.length;
+
+    const itemCounts = {};
+
+    completed.forEach(order => {
+      order.items?.forEach(item => {
+        const name = item.name || "Unknown item";
+        itemCounts[name] =
+          (itemCounts[name] || 0) + Number(item.quantity || 0);
+      });
+    });
+
+    const ranked = Object.entries(itemCounts)
+      .sort((a, b) => b[1] - a[1]);
+
+    document.getElementById("bestItem").textContent =
+      ranked.length ? ranked[0][0] : "—";
+
+    document.getElementById("itemList").innerHTML =
+      ranked.slice(0, 5).map(([name, qty]) =>
+        `<li>${name} — ${qty} sold</li>`
+      ).join("") || "<li>No completed sales yet.</li>";
+
+    document.getElementById("summary").textContent =
+      `${datedOrders.length} orders received today. ` +
+      `${todayCompleted.length} completed orders. ` +
+      `${datedOrders.filter(o => o.status === "pending").length} pending orders. ` +
+      `${datedOrders.filter(o => o.status === "cancelled").length} cancelled orders.`;
+  }
+</script>
+
+</body>
+      </html>
+
