@@ -339,6 +339,10 @@ function displayOrderHistory(orders) {
   });
                      }
                       
+document.getElementById("historyFilter").addEventListener("change", () => {
+  displayOrderHistory(latestOrders);
+});
+  
 
   function showReport(orders) {
     const now = new Date();
