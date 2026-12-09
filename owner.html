@@ -183,6 +183,36 @@
   </div>
 </div>
   
+<div class="card" style="margin-top:20px; background:#ffffff; border:1px solid #dce8e5; border-radius:14px; padding:20px;">
+
+  <h2 style="color:#07545e;">🍽️ Menu Management</h2>
+  <p>Add new dishes and manage existing menu items.</p>
+
+  <input id="menuItemName" type="text" placeholder="Food item name"
+    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+  <input id="menuItemPrice" type="number" min="0" placeholder="Price (₹)"
+    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+  <input id="menuItemCategory" type="text" placeholder="Category (e.g. Burgers)"
+    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+  <input id="menuItemImage" type="url" placeholder="Food image URL (optional)"
+    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+  <button id="saveMenuItem" style="width:100%; padding:13px; margin-top:10px; background:#07545e; color:white; border:0; border-radius:8px;">
+    + Add Menu Item
+  </button>
+
+  <p id="menuMessage"></p>
+
+  <hr style="border:0; border-top:1px solid #dce8e5; margin:20px 0;">
+
+  <h3 style="color:#07545e;">Existing Menu Items</h3>
+  <div id="menuItemsList">Loading menu...</div>
+
+</div>
+  
   <button id="logoutButton" style="margin-top:20px">Logout</button>
 </main>
 
