@@ -531,6 +531,180 @@ document.getElementById("takeawayTab").addEventListener("click", () => {
 });
   
 
+let salesChartInstance = null;
+let orderTypeChartInstance = null;
+let popularChartInstance = null;
+let statusChartInstance = null;
+
+function renderCharts(orders) {
+  if (typeof Chart === "undefined") return;
+
+  const today = new Date();
+
+  const getDateKey = date =>
+    date.toLocaleDateString("en-CA", {
+      timeZone: "Asia/Kolkata"
+    });
+
+  const completed = orders.filter(
+    o => o.status === "completed" && o.createdAt?.toDate
+  );
+
+  // 1. Weekly sales
+  const labels = [];
+  const sales = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const day = new Date(today);
+    day.setDate(today.getDate() - i);
+
+    const key = getDateKey(day);
+    labels.push(day.toLocaleDateString("en-IN", {
+      weekday: "short",
+      timeZone: "Asia/Kolkata"
+    }));
+
+    const total = completed
+      .filter(o => getDateKey(o.createdAt.toDate()) === key)
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+    sales.push(total);
+  }
+
+  // 2. Order types (today)
+  const todayKey = getDateKey(today);
+  const todayOrders = orders.filter(
+    o => o.createdAt?.toDate &&
+    getDateKey(o.createdAt.toDate()) === todayKey
+  );
+
+  const dineIn = todayOrders.filter(
+    o => o.orderType === "dine-in"
+  ).length;
+
+  const takeaway = todayOrders.filter(
+    o => o.orderType === "takeaway"
+  ).length;
+
+  // 3. Top 5 selling items
+  const itemCounts = {};
+
+  completed.forEach(order => {
+    (order.items || []).forEach(item => {
+      const name = item.name || item.title || "Unknown";
+      itemCounts[name] = (itemCounts[name] || 0) +
+        Number(item.quantity || 1);
+    });
+  });
+
+  const popular = Object.entries(itemCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  // 4. Today's order status
+  const statuses = ["pending", "preparing", "completed", "cancelled"];
+
+  const statusCounts = statuses.map(status =>
+    todayOrders.filter(
+      o => (o.status || "pending").toLowerCase() === status
+    ).length
+  );
+
+  // Remove old charts before refreshing
+  [salesChartInstance, orderTypeChartInstance,
+   popularChartInstance, statusChartInstance].forEach(chart => {
+    if (chart) chart.destroy();
+  });
+
+  salesChartInstance = new Chart(
+    document.getElementById("salesChart"),
+    {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Completed Sales (₹)",
+          data: sales,
+          backgroundColor: "#174c39",
+          borderRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    }
+  );
+
+  orderTypeChartInstance = new Chart(
+    document.getElementById("orderTypeChart"),
+    {
+      type: "doughnut",
+      data: {
+        labels: ["Dine-in", "Takeaway"],
+        datasets: [{
+          data: [dineIn, takeaway],
+          backgroundColor: ["#174c39", "#c6a875"]
+        }]
+      },
+      options: { responsive: true }
+    }
+  );
+
+  popularChartInstance = new Chart(
+    document.getElementById("popularChart"),
+    {
+      type: "bar",
+      data: {
+        labels: popular.map(item => item[0]),
+        datasets: [{
+          label: "Quantity Sold",
+          data: popular.map(item => item[1]),
+          backgroundColor: "#c6a875",
+          borderRadius: 7
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { beginAtZero: true }
+        }
+      }
+    }
+  );
+
+  statusChartInstance = new Chart(
+    document.getElementById("statusChart"),
+    {
+      type: "doughnut",
+      data: {
+        labels: statuses.map(s =>
+          s.charAt(0).toUpperCase() + s.slice(1)
+        ),
+        datasets: [{
+          data: statusCounts,
+          backgroundColor: [
+            "#c6a875",
+            "#668b75",
+            "#174c39",
+            "#b56b62"
+          ]
+        }]
+      },
+      options: { responsive: true }
+    }
+  );
+    }
+        
   function showReport(orders) {
     const now = new Date();
     const today = now.toLocaleDateString("en-CA", {
