@@ -6,162 +6,290 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Twilight Restaurant | Dilsukhnagar</title>
 <style>
+
 :root {
-  --teal:#087e8b;
-    --dark:#07545e;
-      --light:#e5f7f7;
-        --bg:#f5fbfb;
-        }
-        * {box-sizing:border-box}
-        body {
-          margin:0;
-            font-family:Arial,sans-serif;
-              background:var(--bg);
-                color:#18383d;
-                }
-                header {
-                  background:linear-gradient(135deg,#07545e,#0a9aa4);
-                    color:white;
-                      text-align:center;
-                        padding:30px 15px;
-                        }
-                        .logo {
-                          font-size:38px;
-                            font-weight:900;
-                              letter-spacing:5px;
-                              }
-                              header p {margin:8px 0}
-                              nav {
-                                background:var(--dark);
-                                  padding:14px;
-                                    display:flex;
-                                      justify-content:center;
-                                        gap:22px;
-                                          flex-wrap:wrap;
-                                          }
-                                          nav a {
-                                            color:white;
-                                              text-decoration:none;
-                                                font-weight:bold;
-                                                }
-                                                .hero {
-                                                  text-align:center;
-                                                    padding:45px 15px;
-                                                      background:var(--light);
-                                                      }
-                                                      .hero h1 {font-size:32px}
-                                                      .hero button,.filter button,.add {
-                                                        background:var(--teal);
-                                                          color:white;
-                                                            border:0;
-                                                              padding:11px 17px;
-                                                                border-radius:8px;
-                                                                  font-weight:bold;
-                                                                    cursor:pointer;
-                                                                    }
-                                                                    section {
-                                                                      max-width:1100px;
-                                                                        margin:auto;
-                                                                          padding:25px 15px;
-                                                                          }
-                                                                          .section-title {
-                                                                            text-align:center;
-                                                                              color:var(--dark);
-                                                                              }
-                                                                              .search {
-                                                                                width:100%;
-                                                                                  padding:14px;
-                                                                                    border:1px solid #b5d7d9;
-                                                                                      border-radius:9px;
-                                                                                        font-size:16px;
-                                                                                          margin:12px 0;
-                                                                                          }
-                                                                                          .filter {
-                                                                                            display:flex;
-                                                                                              flex-wrap:wrap;
-                                                                                                gap:8px;
-                                                                                                  justify-content:center;
-                                                                                                    margin:15px 0 22px;
-                                                                                                    }
-                                                                                                    .filter button.active {background:#043d44}
-                                                                                                    .menu {
-                                                                                                      display:grid;
-                                                                                                        grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-                                                                                                          gap:17px;
-                                                                                                          }
-                                                                                                          .card {
-                                                                                                            background:white;
-                                                                                                              border-radius:13px;
-                                                                                                                overflow:hidden;
-                                                                                                                  box-shadow:0 3px 12px #00000012;
-                                                                                                                  }
-                                                                                                                  .card img {
-                                                                                                                    width:100%;
-                                                                                                                      height:165px;
-                                                                                                                        object-fit:cover;
-                                                                                                                          background:#dceeee;
-                                                                                                                          }
-                                                                                                                          .card-info {padding:13px}
-                                                                                                                          .card h3 {margin:3px 0 9px;font-size:17px}
-                                                                                                                          .price {
-                                                                                                                            color:var(--teal);
-                                                                                                                              font-size:19px;
-                                                                                                                                font-weight:bold;
-                                                                                                                                }
-                                                                                                                                .tag {
-                                                                                                                                  font-size:12px;
-                                                                                                                                    color:#657b7e;
-                                                                                                                                    }
-                                                                                                                                    .add {width:100%;margin-top:10px}
-                                                                                                                                    #cart {
-                                                                                                                                      background:white;
-                                                                                                                                        border-radius:13px;
-                                                                                                                                          padding:20px;
-                                                                                                                                          }
-                                                                                                                                          .cart-row {
-                                                                                                                                            display:flex;
-                                                                                                                                              justify-content:space-between;
-                                                                                                                                                align-items:center;
-                                                                                                                                                  gap:8px;
-                                                                                                                                                    padding:10px 0;
-                                                                                                                                                      border-bottom:1px solid #eee;
-                                                                                                                                                      }
-                                                                                                                                                      .cart-row button {
-                                                                                                                                                        border:0;
-                                                                                                                                                          padding:6px 10px;
-                                                                                                                                                            border-radius:6px;
-                                                                                                                                                              background:var(--light);
-                                                                                                                                                                cursor:pointer;
-                                                                                                                                                                }
-                                                                                                                                                                .total {
-                                                                                                                                                                  font-size:22px;
-                                                                                                                                                                    color:var(--dark);
-                                                                                                                                                                      font-weight:bold;
-                                                                                                                                                                      }
-                                                                                                                                                                      .info {
-                                                                                                                                                                        text-align:center;
-                                                                                                                                                                          line-height:1.8;
-                                                                                                                                                                          }
-                                                                                                                                                                          .info a {color:var(--teal)}
-                                                                                                                                                                          footer {
-                                                                                                                                                                            background:var(--dark);
-                                                                                                                                                                              color:white;
-                                                                                                                                                                                text-align:center;
-                                                                                                                                                                                  padding:25px 15px;
-                                                                                                                                                                                    line-height:1.8;
-                                                                                                                                                                                    }
-                                                                                                                                                                                    .empty {
-                                                                                                                                                                                      text-align:center;
-                                                                                                                                                                                        padding:25px;
-                                                                                                                                                                                          color:#718486;
-                                                                                                                                                                                          }
-                                                                                                                                                                                          @media(max-width:450px) {
-                                                                                                                                                                                            .menu {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-                                                                                                                                                                                              .card img {height:125px}
-                                                                                                                                                                                                .card-info {padding:10px}
-                                                                                                                                                                                                  .card h3 {font-size:14px}
-                                                                                                                                                                                                    .price {font-size:17px}
-                                                                                                                                                                                                    }
+  --teal: #174c39;
+  --dark: #103728;
+  --light: #e9f0e9;
+  --bg: #f7f8f3;
+  --cream: #f1eee4;
+  --accent: #c6a875;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #20352a;
+}
+
+header {
+  background: linear-gradient(135deg, #103728, #246348);
+  color: white;
+  text-align: center;
+  padding: 38px 15px;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+header p {
+  margin: 10px 0;
+  color: #e4eee5;
+}
+
+nav {
+  background: #103728;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #d5bd91;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: linear-gradient(135deg, #e9f0e9, #f1eee4);
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  color: #103728;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #56685b;
+}
+
+.hero button,
+.filter button,
+.add {
+  background: #174c39;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hero button:hover,
+.filter button:hover,
+.add:hover {
+  background: #103728;
+  transform: translateY(-2px);
+}
+
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 32px 16px;
+}
+
+.section-title {
+  text-align: center;
+  color: #103728;
+  font-size: 27px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5dfd4;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 12px 0;
+  background: white;
+}
+
+.search:focus {
+  outline: 2px solid #174c39;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin: 18px 0 25px;
+}
+
+.filter button.active {
+  background: #c6a875;
+  color: #103728;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #183d2810;
+  border: 1px solid #edf0e9;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px #183d2820;
+}
+
+.card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #e9f0e9;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card h3 {
+  margin: 3px 0 10px;
+  font-size: 17px;
+  color: #20352a;
+}
+
+.price {
+  color: #174c39;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.tag {
+  font-size: 12px;
+  color: #718174;
+}
+
+.add {
+  width: 100%;
+  margin-top: 12px;
+}
+
+#cart {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 18px #183d2810;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0e9;
+}
+
+.cart-row button {
+  border: 0;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #e9f0e9;
+  color: #174c39;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 23px;
+  color: #103728;
+  font-weight: bold;
+}
+
+.info {
+  text-align: center;
+  line-height: 1.9;
+}
+
+.info a {
+  color: #174c39;
+}
+
+footer {
+  background: #103728;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 1.9;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px;
+  color: #718174;
+}
+
+button {
+  font-family: inherit;
+}
+
+input, select, textarea {
+  max-width: 100%;
+}
+
+@media(max-width: 450px) {
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card img {
+    height: 125px;
+  }
+
+  .card-info {
+    padding: 10px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 17px;
+  }
+
+  .logo {
+    font-size: 31px;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+  }
+  
+                                               
+                                                                                          
                                                                                                                                                                                                     </style>
                                                                                                                                                                                                     </head>
                                                                                                                                                                                                     <body>
