@@ -6,56 +6,159 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Twilight | Owner Dashboard</title>
   <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #f7f3e9;
-      color: #173d3b;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      background: #123f3c;
-      color: white;
-      padding: 22px;
-      border-radius: 14px;
-    }
-    h1 { margin: 0 0 6px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-    }
-    .card {
-      background: white;
-      padding: 18px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px #00000010;
-    }
-    .value {
-      font-size: 25px;
-      font-weight: bold;
-      margin-top: 12px;
-    }
-    .muted { color: #687b78; font-size: 13px; }
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 16px;
-    }
-    button {
-      background: #e97836;
-      color: white;
-      border: 0;
-      font-weight: bold;
-    }
-    #dashboard { display: none; }
-    #message { margin-top: 12px; color: #b33; }
-    li { margin: 10px 0; }
+    
+:root {
+  --green: #174c39;
+  --dark: #103728;
+  --cream: #f7f8f3;
+  --white: #ffffff;
+  --gold: #c6a875;
+  --text: #243b32;
+  --muted: #78877e;
+  --border: #e4e9df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, var(--dark), var(--green));
+  color: white;
+  padding: 25px;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 5px 18px #10372820;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 27px;
+}
+
+h2, h3 {
+  color: var(--green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.card {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px #1037280d;
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px #10372818;
+  transform: translateY(-2px);
+}
+
+.value {
+  font-size: 27px;
+  font-weight: bold;
+  margin-top: 12px;
+  color: var(--green);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+input {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #174c3915;
+}
+
+button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: var(--dark);
+}
+
+#dashboard {
+  display: none;
+}
+
+#message {
+  margin-top: 12px;
+  color: #b33;
+}
+
+li {
+  margin: 10px 0;
+  padding: 12px;
+  background: white;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  header {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .value {
+    font-size: 23px;
+  }
+}
+
   </style>
 </head>
 <body>
