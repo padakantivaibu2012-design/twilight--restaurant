@@ -538,7 +538,10 @@ let popularChartInstance = null;
 let statusChartInstance = null;
 
 function renderCharts(orders) {
-  if (typeof Chart === "undefined") return;
+  if (typeof window.Chart === "undefined") {
+  alert("Chart.js is not loading. Please check your internet connection.");
+  return;
+  }
 
   const today = new Date();
 
