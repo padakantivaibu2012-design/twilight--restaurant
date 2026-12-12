@@ -620,7 +620,7 @@ function renderCharts(orders) {
     if (chart) chart.destroy();
   });
 
-  salesChartInstance = new Chart(
+  salesChartInstance = new window.Chart(
     document.getElementById("salesChart"),
     {
       type: "bar",
@@ -645,7 +645,7 @@ function renderCharts(orders) {
     }
   );
 
-  orderTypeChartInstance = new Chart(
+  orderTypeChartInstance = new window.Chart(
     document.getElementById("orderTypeChart"),
     {
       type: "doughnut",
@@ -660,7 +660,7 @@ function renderCharts(orders) {
     }
   );
 
-  popularChartInstance = new Chart(
+  popularChartInstance = new window.Chart(
     document.getElementById("popularChart"),
     {
       type: "bar",
@@ -686,7 +686,7 @@ function renderCharts(orders) {
     }
   );
 
-  statusChartInstance = new Chart(
+  statusChartInstance = new window.Chart(
     document.getElementById("statusChart"),
     {
       type: "doughnut",
