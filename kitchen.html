@@ -476,6 +476,7 @@ measurementId: "G-2LXH9YJQRX"
 };
 
 const app = initializeApp(firebaseConfig);
+  const $ = (id) => document.getElementById(id);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
