@@ -8,130 +8,130 @@
 
 <style>
 :root {
---bg:#07191e;
---panel:#10282e;
---panel2:#17353c;
---teal:#087e8b;
---bright:#19b7b1;
---text:#effafa;
---muted:#a9c4c8;
---line:#29474d;
---orange:#ffad55;
---green:#55d6a0;
---blue:#83c9ff;
+  --bg:#07191e;
+  --panel:#10282e;
+  --panel2:#17353c;
+  --teal:#087e8b;
+  --bright:#19b7b1;
+  --text:#effafa;
+  --muted:#a9c4c8;
+  --line:#29474d;
+  --orange:#ffad55;
+  --green:#55d6a0;
+  --blue:#83c9ff;
 }
 
 * { box-sizing:border-box }
 
 body {
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
 button,input { font:inherit }
 
 button {
-border:0;
-border-radius:10px;
-padding:12px 15px;
-font-weight:700;
-cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  font-weight:700;
+  cursor:pointer;
 }
 
 button:disabled {
-opacity:.5;
-cursor:not-allowed;
+  opacity:.5;
+  cursor:not-allowed;
 }
 
 header {
-background:linear-gradient(120deg,#06434b,#087e8b);
-padding:19px 15px;
+  background:linear-gradient(120deg,#06434b,#087e8b);
+  padding:19px 15px;
 }
 
 .top {
-max-width:1100px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
 
 .brand h1 {
-font-size:22px;
-letter-spacing:1.5px;
-margin:0;
+  font-size:22px;
+  letter-spacing:1.5px;
+  margin:0;
 }
 
 .brand p {
-font-size:11px;
-letter-spacing:1px;
-margin:6px 0 0;
-color:#d2eeee;
+  font-size:11px;
+  letter-spacing:1px;
+  margin:6px 0 0;
+  color:#d2eeee;
 }
 
 .live {
-background:#06363d;
-border-radius:99px;
-padding:9px 12px;
-font-size:12px;
-font-weight:bold;
+  background:#06363d;
+  border-radius:99px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:bold;
 }
 
 .dot {
-display:inline-block;
-width:8px;
-height:8px;
-border-radius:50%;
-background:var(--green);
-margin-right:6px;
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  margin-right:6px;
 }
 
 main {
-max-width:1100px;
-margin:auto;
-padding:18px 14px 40px;
+  max-width:1100px;
+  margin:auto;
+  padding:18px 14px 40px;
 }
 
 .panel,.order,.stat {
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
 }
 
 .panel {
-padding:18px;
-margin-bottom:16px;
+  padding:18px;
+  margin-bottom:16px;
 }
 
 h2 {
-font-size:19px;
-margin:0 0 14px;
+  font-size:19px;
+  margin:0 0 14px;
 }
 
 .muted,.meta { color:var(--muted) }
 
 .stats {
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-margin-bottom:18px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:18px;
 }
 
 .stat { padding:15px }
 
 .stat strong {
-display:block;
-font-size:27px;
-margin-bottom:5px;
+  display:block;
+  font-size:27px;
+  margin-bottom:5px;
 }
 
 .stat span {
-font-size:11px;
-color:var(--muted);
-letter-spacing:.7px;
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.7px;
 }
 
 .new strong { color:var(--orange) }
@@ -140,703 +140,350 @@ letter-spacing:.7px;
 .done strong { color:var(--bright) }
 
 .toolbar {
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-bottom:16px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
 }
 
 .search {
-flex:1;
-min-width:170px;
-background:var(--panel);
-border:1px solid var(--line);
-color:white;
-padding:12px;
-border-radius:10px;
+  flex:1;
+  min-width:170px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:white;
+  padding:12px;
+  border-radius:10px;
 }
 
 .filter {
-background:var(--panel2);
-color:var(--muted);
-border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--muted);
+  border:1px solid var(--line);
 }
 
 .filter.active {
-background:var(--teal);
-color:white;
+  background:var(--teal);
+  color:white;
 }
 
 .logout {
-background:#34464b;
-color:white;
+  background:#34464b;
+  color:white;
 }
 
 .orders {
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
 
 .order { padding:16px }
 
 .orderhead {
-display:flex;
-justify-content:space-between;
-gap:8px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
 }
 
 .orderid {
-font-size:13px;
-color:var(--muted);
-font-weight:bold;
-overflow-wrap:anywhere;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
 
 .pill {
-font-size:11px;
-font-weight:bold;
-padding:7px 9px;
-border-radius:99px;
-white-space:nowrap;
-background:#34464b;
+  font-size:11px;
+  font-weight:bold;
+  padding:7px 9px;
+  border-radius:99px;
+  white-space:nowrap;
+  background:#34464b;
+  text-transform:uppercase;
 }
 
 .pill.pending {
-background:#65451f;
-color:#ffd49e;
+  background:#65451f;
+  color:#ffd49e;
 }
 
 .pill.accepted,.pill.preparing {
-background:#234c68;
-color:#c5e4ff;
+  background:#234c68;
+  color:#c5e4ff;
 }
 
 .pill.ready,.pill.completed {
-background:#1e5946;
-color:#a9f3d2;
+  background:#1e5946;
+  color:#a9f3d2;
 }
 
 .service {
-font-size:22px;
-font-weight:800;
-margin:12px 0 4px;
+  font-size:22px;
+  font-weight:800;
+  margin:12px 0 4px;
 }
 
 .dine { color:var(--bright) }
 .takeaway { color:var(--orange) }
 
 .meta {
-font-size:13px;
-line-height:1.6;
+  font-size:13px;
+  line-height:1.6;
 }
 
 .rule {
-height:1px;
-background:var(--line);
-margin:13px 0;
+  height:1px;
+  background:var(--line);
+  margin:13px 0;
 }
 
 .itemsTitle {
-font-size:12px;
-color:var(--muted);
-letter-spacing:.8px;
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.8px;
 }
 
 .item {
-display:flex;
-justify-content:space-between;
-gap:12px;
-padding:8px 0;
-border-bottom:1px solid #254149;
-font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+  border-bottom:1px solid #254149;
+  font-size:14px;
 }
 
 .qty {
-font-weight:bold;
-white-space:nowrap;
+  font-weight:bold;
+  white-space:nowrap;
 }
 
 .total {
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
 }
 
 .total strong { font-size:20px }
 
 .action {
-width:100%;
-margin-top:14px;
-background:var(--teal);
-color:white;
+  width:100%;
+  margin-top:14px;
+  background:var(--teal);
+  color:white;
 }
 
 .action.readyAction { background:#19734f }
 .action.doneAction { background:#246b64 }
 
 .empty {
-grid-column:1/-1;
-text-align:center;
-padding:38px 16px;
-color:var(--muted);
-border:1px dashed var(--line);
-border-radius:16px;
+  grid-column:1/-1;
+  text-align:center;
+  padding:38px 16px;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:16px;
 }
 
 .error {
-color:#ffaaaa;
-font-size:13px;
+  color:#ffaaaa;
+  font-size:13px;
 }
 
 #login {
-max-width:430px;
-margin:45px auto;
+  max-width:430px;
+  margin:45px auto;
 }
 
 #login input {
-display:block;
-width:100%;
-margin:10px 0;
-background:#0a2026;
-border:1px solid var(--line);
-border-radius:10px;
-padding:13px;
-color:white;
+  display:block;
+  width:100%;
+  margin:10px 0;
+  background:#0a2026;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px;
+  color:white;
 }
 
 #login button {
-width:100%;
-background:var(--teal);
-color:white;
-margin-top:8px;
+  width:100%;
+  background:var(--teal);
+  color:white;
+  margin-top:8px;
 }
 
 .hidden { display:none!important }
 
 @media(max-width:680px) {
-.stats { grid-template-columns:repeat(2,1fr) }
-.orders { grid-template-columns:1fr }
-.brand h1 { font-size:19px }
-.service { font-size:20px }
+  .stats { grid-template-columns:repeat(2,1fr) }
+  .orders { grid-template-columns:1fr }
+  .brand h1 { font-size:19px }
+  .service { font-size:20px }
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="top">
-
-<div class="brand">
-<h1>TWILIGHT KITCHEN</h1>
-<p>GOOD FOOD • GOOD MOOD • GOOD TIMES</p>
-</div>
-
-<div class="live">
-<span class="dot"></span>
-<span id="liveLabel">CONNECTING</span>
-</div>
-
-</div>
+  <div class="top">
+    <div class="brand">
+      <h1>TWILIGHT KITCHEN</h1>
+      <p>GOOD FOOD • GOOD MOOD • GOOD TIMES</p>
+    </div>
+    <div class="live">
+      <span class="dot"></span>
+      <span id="liveLabel">OFFLINE</span>
+    </div>
+  </div>
 </header>
 
 <main>
+  <section id="login" class="panel">
+    <h2>Kitchen team login</h2>
+    <p class="muted">Sign in to view and manage restaurant orders.</p>
+    <input id="email" type="email" placeholder="Admin email" autocomplete="username">
+    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button id="loginBtn">Sign in</button>
+    <p id="loginMessage" class="error"></p>
+  </section>
 
-<section id="login" class="panel">
+  <section id="dashboard" class="hidden">
+    <div class="stats">
+      <div class="stat new">
+        <strong id="newCount">0</strong>
+        <span>NEW ORDERS</span>
+      </div>
+      <div class="stat cooking">
+        <strong id="cookingCount">0</strong>
+        <span>PREPARING</span>
+      </div>
+      <div class="stat ready">
+        <strong id="readyCount">0</strong>
+        <span>READY</span>
+      </div>
+      <div class="stat done">
+        <strong id="doneCount">0</strong>
+        <span>COMPLETED</span>
+      </div>
+    </div>
 
-<h2>Kitchen team login</h2>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin-bottom:5px">Order control</h2>
+          <div id="connection" class="muted">Connecting to live orders…</div>
+        </div>
+        <button id="logoutBtn" class="logout">Log out</button>
+      </div>
+    </div>
 
-<p class="muted">
-Sign in to view and manage restaurant orders.
-</p>
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search order, table or customer">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="pending">New</button>
+      <button class="filter" data-filter="preparing">Preparing</button>
+      <button class="filter" data-filter="ready">Ready</button>
+    </div>
 
-<input id="email"
-type="email"
-placeholder="Admin email"
-autocomplete="username">
-
-<input id="password"
-type="password"
-placeholder="Admin password"
-autocomplete="current-password">
-
-<button id="loginBtn">Sign in</button>
-
-<p id="loginMessage" class="error"></p>
-
-</section>
-
-<section id="dashboard" class="hidden">
-
-<div class="stats">
-
-<div class="stat new">
-<strong id="newCount">0</strong>
-<span>NEW ORDERS</span>
-</div>
-
-<div class="stat cooking">
-<strong id="cookingCount">0</strong>
-<span>PREPARING</span>
-</div>
-
-<div class="stat ready">
-<strong id="readyCount">0</strong>
-<span>READY</span>
-</div>
-
-<div class="stat done">
-<strong id="doneCount">0</strong>
-<span>COMPLETED</span>
-</div>
-
-</div>
-
-<div class="panel">
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-
-<div>
-<h2 style="margin-bottom:5px">Order control</h2>
-
-<div id="connection" class="muted">
-Connecting to live orders…
-</div>
-</div>
-
-<button id="logoutBtn" class="logout">
-Log out
-</button>
-
-</div>
-</div>
-
-<div class="toolbar">
-
-<input id="search"
-class="search"
-type="search"
-placeholder="Search order, table or customer">
-
-<button class="filter active" data-filter="all">
-All
-</button>
-
-<button class="filter" data-filter="pending">
-New
-</button>
-
-<button class="filter" data-filter="preparing">
-Preparing
-</button>
-
-<button class="filter" data-filter="ready">
-Ready
-</button>
-
-</div>
-
-<div id="orders" class="orders"></div>
-
-</section>
+    <div id="orders" class="orders"></div>
+  </section>
 </main>
-  <script>
-alert("BASIC JAVASCRIPT WORKS");
-  </script>
-  alert("MODULE STARTED");
+
 <script type="module">
-
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-import {
-getAuth,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-import {
-getFirestore,
-collection,
-onSnapshot,
-doc,
-updateDoc,
-setDoc,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore, collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
-authDomain: "twilight-web-f7708.firebaseapp.com",
-projectId: "twilight-web-f7708",
-storageBucket: "twilight-web-f7708.firebasestorage.app",
-messagingSenderId: "868211621618",
-appId: "1:868211621618:web:a75f55f26af3939ff11a6b",
-measurementId: "G-2LXH9YJQRX"
+  apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+  authDomain: "twilight-web-f7708.firebaseapp.com",
+  projectId: "twilight-web-f7708",
+  storageBucket: "twilight-web-f7708.firebasestorage.app",
+  messagingSenderId: "868211621618",
+  appId: "1:868211621618:web:a75f55f26af3939ff11a6b",
+  measurementId: "G-2LXH9YJQRX"
 };
-alert("JAVASCRIPT IS WORKING");
+
 const app = initializeApp(firebaseConfig);
-  const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
-
 
 let stop = null;
 let orders = [];
 let filter = "all";
 
-alert("Twilight script is running!");
 $("loginBtn").onclick = async () => {
-
-$("loginMessage").textContent = "";
-$("loginBtn").disabled = true;
-
-try {
-
-await signInWithEmailAndPassword(
-auth,
-$("email").value.trim(),
-$("password").value
-);
-
-} catch(e) {
-
-$("loginMessage").textContent =
-"Login failed: " + e.message;
-
-} finally {
-
-$("loginBtn").disabled = false;
-
-}
-
+  $("loginMessage").textContent = "";
+  $("loginBtn").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (e) {
+    $("loginMessage").textContent = "Login failed: " + e.message;
+  } finally {
+    $("loginBtn").disabled = false;
+  }
 };
-
 
 $("logoutBtn").onclick = () => signOut(auth);
-
 $("search").oninput = render;
 
-
 document.querySelectorAll(".filter").forEach(b => {
-
-b.onclick = () => {
-
-filter = b.dataset.filter;
-
-document.querySelectorAll(".filter").forEach(x =>
-x.classList.toggle("active", x === b)
-);
-
-render();
-
-};
-
+  b.onclick = () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll(".filter").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  };
 });
 
-
-const el = (tag,cls,txt) => {
-
-const x = document.createElement(tag);
-
-if(cls) x.className = cls;
-if(txt !== undefined) x.textContent = txt;
-
-return x;
-
+const el = (tag, cls, txt) => {
+  const x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (txt !== undefined) x.textContent = txt;
+  return x;
 };
 
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    $("login").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("liveLabel").textContent = "LIVE";
+    startListening();
+  } else {
+    if (stop) { stop(); stop = null; }
+    $("dashboard").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    $("liveLabel").textContent = "OFFLINE";
+  }
+});
 
-const next = {
-pending:"accepted",
-accepted:"preparing",
-preparing:"ready",
-ready:"completed"
-};
+function startListening() {
+  if (stop) stop();
+  stop = onSnapshot(collection(db, "orders"), (snap) => {
+    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    orders.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    $("connection").textContent = "Connected • " + orders.length + " total orders";
+    render();
+  }, (err) => {
+    $("connection").textContent = "Error: " + err.message;
+  });
+}
 
-const labels = {
-pending:"NEW",
-accepted:"ACCEPTED",
-preparing:"PREPARING",
-ready:"READY",
-completed:"COMPLETED"
-};
-
+async function setStatus(id, status) {
+  await updateDoc(doc(db, "orders", id), {
+    status,
+    updatedAt: serverTimestamp()
+  });
+}
 
 function render() {
-
-const box = $("orders");
-box.replaceChildren();
-
-const q = $("search").value.trim().toLowerCase();
-
-const shown = orders.filter(o => {
-
-const s = (o.data.status || "pending").toLowerCase();
-
-const matches =
-filter === "all" ||
-(filter === "pending" &&
-(s === "pending" || s === "accepted")) ||
-s === filter;
-
-return matches &&
-[o.id,o.data.name,o.data.tableNumber,
-o.data.pickupCode,o.data.orderType]
-.join(" ").toLowerCase().includes(q);
-
-});
-
-
-if(!shown.length) {
-
-box.append(el("div","empty","No orders match this view."));
-return;
-
-}
-
-
-shown.forEach(({id,data:o}) => {
-
-const s = (o.status || "pending").toLowerCase();
-
-const card = el("article","order");
-const head = el("div","orderhead");
-
-head.append(
-el("div","orderid","ORDER #" + id),
-el("span","pill " + s,labels[s] || s.toUpperCase())
-);
-
-card.append(head);
-  if (o.trackingId) {
-  card.append(
-    el("div", "meta", "TRACKING ID: " + o.trackingId)
-  );
-  }
-
-const dine = o.orderType === "dine-in";
-const take = o.orderType === "takeaway";
-
-card.append(
-el("div",
-"service " + (dine ? "dine" : "takeaway"),
-dine ? "DINE-IN" : take ? "TAKEAWAY" : "ORDER")
-);
-
-if(dine) {
-card.append(el("div","meta",
-"TABLE " + (o.tableNumber || "Not provided")));
-}
-
-if(take) {
-card.append(el("div","meta",
-"PICKUP CODE: " + (o.pickupCode || "Not available")));
-}
-
-card.append(
-el("div","meta","Customer: " + (o.name || "Not provided"))
-);
-
-if(o.createdAt?.toDate) {
-
-card.append(el("div","meta",
-o.createdAt.toDate().toLocaleString("en-IN",{
-dateStyle:"medium",
-timeStyle:"short"
-})));
-
-}
-
-card.append(
-el("div","rule"),
-el("div","itemsTitle","ORDER ITEMS")
-);
-
-
-(o.items || []).forEach(i => {
-
-const row = el("div","item");
-
-row.append(
-el("span","",i.name || i.title || "Food item"),
-el("span","qty","× " + (i.quantity || 1))
-);
-
-card.append(row);
-
-});
-
-
-const total = el("div","total");
-
-total.append(
-el("span","muted","ORDER TOTAL"),
-el("strong","","₹" + (o.total ?? "0"))
-);
-
-card.append(total);
-
-
-if(next[s]) {
-
-const n = next[s];
-
-const b = el(
-"button",
-"action" +
-(n === "ready" ? " readyAction" :
-n === "completed" ? " doneAction" : ""),
-({
-accepted:"ACCEPT ORDER",
-preparing:"START PREPARING",
-ready:"MARK READY",
-completed:"COMPLETE ORDER"
-})[n]
-);
-
-
-b.onclick = async () => {
-
-b.disabled = true;
-b.textContent = "UPDATING…";
-
-try {
-
-await updateDoc(
-doc(db,"orders",id),
-{status:n}
-);
-
-const trackingId = o.trackingId;
-
-if (trackingId) {
-  try {
-    await setDoc(
-      doc(db, "tracking", trackingId),
-      {
-        status: n,
-        updatedAt: serverTimestamp()
-      },
-      { merge: true }
-    );
-  } catch (e) {
-    console.warn("Tracking sync failed", e);
-    alert("Order updated, but tracking could not sync: " + e.message);
-  }
-}
-
-
-}
-
-} catch(e) {
-
-alert("Update failed: " + e.message);
-
-b.disabled = false;
-b.textContent = "TRY AGAIN";
-
-}
-
-};
-
-card.append(b);
-
-} else {
-
-card.append(el("div","meta","This order is completed."));
-
-}
-
-box.append(card);
-
-});
-
-}
-
-
-function counters() {
-
-const count = s => orders.filter(o =>
-(o.data.status || "pending").toLowerCase() === s
-).length;
-
-$("newCount").textContent =
-count("pending") + count("accepted");
-
-$("cookingCount").textContent = count("preparing");
-$("readyCount").textContent = count("ready");
-$("doneCount").textContent = count("completed");
-
-}
-
-
-onAuthStateChanged(auth,user => {
-
-if(stop) {
-stop();
-stop = null;
-}
-
-if(!user) {
-
-$("login").classList.remove("hidden");
-$("dashboard").classList.add("hidden");
-$("liveLabel").textContent = "OFFLINE";
-
-orders = [];
-$("orders").replaceChildren();
-
-return;
-
-}
-
-$("login").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-
-$("liveLabel").textContent = "LIVE";
-$("connection").textContent = "Connecting to live orders…";
-
-
-stop = onSnapshot(
-collection(db,"orders"),
-
-snap => {
-
-orders = snap.docs.map(d => ({
-id:d.id,
-data:d.data()
-})).sort((a,b) =>
-(b.data.createdAt?.toMillis?.() || 0) -
-(a.data.createdAt?.toMillis?.() || 0)
-);
-
-$("connection").textContent =
-"Live connection • " + snap.size + " total orders";
-
-counters();
-render();
-
-},
-
-e => {
-
-$("liveLabel").textContent = "ERROR";
-
-$("connection").textContent =
-"Firestore error: " + e.message;
-
-}
-
-);
-
-});
-
-</script>
-</body>
-</html>
+  const q = $("search").value.trim().toLowerCase();
+
+  let newC = 0, cookC = 0, readyC = 0, doneC = 0;
+  orders.forEach(o => {
+    const s = (o.status || "pending").toLowerCase();
+    if (s === "pending") newC++;
+    else if (s === "accepted" || s === "preparing") cookC++;
+    else if (s === "ready") readyC++;
