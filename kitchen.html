@@ -609,6 +609,11 @@ el("span","pill " + s,labels[s] || s.toUpperCase())
 );
 
 card.append(head);
+  if (o.trackingId) {
+  card.append(
+    el("div", "meta", "TRACKING ID: " + o.trackingId)
+  );
+  }
 
 const dine = o.orderType === "dine-in";
 const take = o.orderType === "takeaway";
@@ -703,28 +708,24 @@ doc(db,"orders",id),
 {status:n}
 );
 
-if(o.trackingId) {
+const trackingId = o.trackingId;
 
-try {
-
-await setDoc(
-doc(db,"tracking",o.trackingId),
-{
-status:n,
-updatedAt:serverTimestamp()
-},
-{merge:true}
-);
-
-} catch(e) {
-
-console.warn("Tracking sync failed",e);
-
-alert(
-"Order updated, but customer tracking could not sync. Firestore tracking rules may need updating."
-);
-
+if (trackingId) {
+  try {
+    await setDoc(
+      doc(db, "tracking", trackingId),
+      {
+        status: n,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  } catch (e) {
+    console.warn("Tracking sync failed", e);
+    alert("Order updated, but tracking could not sync: " + e.message);
+  }
 }
+
 
 }
 
