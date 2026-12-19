@@ -1,7 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#073f46">
 <title>Twilight Kitchen Pro</title>
@@ -10,7 +10,6 @@
 :root {
   --bg:#07191e;
   --panel:#10282e;
-  --panel2:#17353c;
   --teal:#087e8b;
   --bright:#19b7b1;
   --text:#effafa;
@@ -18,383 +17,199 @@
   --line:#29474d;
   --orange:#ffad55;
   --green:#55d6a0;
-  --blue:#83c9ff;
 }
-
-* { box-sizing:border-box }
-
+* {box-sizing:border-box}
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
+  margin:0;background:var(--bg);color:var(--text);
   font-family:Arial,sans-serif;
 }
-
-button,input { font:inherit }
-
-button {
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
 header {
   background:linear-gradient(120deg,#06434b,#087e8b);
-  padding:19px 15px;
+  padding:20px;
 }
-
 .top {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+  max-width:1100px;margin:auto;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
 }
-
-.brand h1 {
-  font-size:22px;
-  letter-spacing:1.5px;
-  margin:0;
-}
-
-.brand p {
-  font-size:11px;
-  letter-spacing:1px;
-  margin:6px 0 0;
-  color:#d2eeee;
-}
-
+h1 {font-size:22px;margin:0}
+header p {font-size:11px;color:#d2eeee}
 .live {
-  background:#06363d;
-  border-radius:99px;
-  padding:9px 12px;
-  font-size:12px;
-  font-weight:bold;
+  background:#06363d;border-radius:30px;
+  padding:9px 12px;font-size:12px;
 }
-
-.dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  margin-right:6px;
-}
-
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:18px 14px 40px;
-}
-
-.panel,.order,.stat {
+main {max-width:1100px;margin:auto;padding:18px 14px 40px}
+.panel,.stat,.order {
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:15px;
 }
-
-.panel {
-  padding:18px;
-  margin-bottom:16px;
+.panel {padding:18px;margin-bottom:16px}
+input,button,select {font:inherit}
+input {
+  width:100%;padding:13px;margin:8px 0;
+  background:#0a2026;color:white;
+  border:1px solid var(--line);border-radius:9px;
 }
-
-h2 {
-  font-size:19px;
-  margin:0 0 14px;
+button {
+  border:0;border-radius:9px;padding:12px 15px;
+  font-weight:bold;cursor:pointer;
 }
-
-.muted,.meta { color:var(--muted) }
-
+button:disabled {opacity:.5}
+.primary {background:var(--teal);color:white}
+.logout {background:#34464b;color:white}
+.error {color:#ffaaaa;font-size:13px}
+.muted {color:var(--muted)}
+.hidden {display:none!important}
 .stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-bottom:18px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin-bottom:18px;
 }
-
-.stat { padding:15px }
-
-.stat strong {
-  display:block;
-  font-size:27px;
-  margin-bottom:5px;
-}
-
-.stat span {
-  font-size:11px;
-  color:var(--muted);
-  letter-spacing:.7px;
-}
-
-.new strong { color:var(--orange) }
-.cooking strong { color:var(--blue) }
-.ready strong { color:var(--green) }
-.done strong { color:var(--bright) }
-
-.toolbar {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
-
-.search {
-  flex:1;
-  min-width:170px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  color:white;
-  padding:12px;
-  border-radius:10px;
-}
-
-.filter {
-  background:var(--panel2);
-  color:var(--muted);
-  border:1px solid var(--line);
-}
-
-.filter.active {
-  background:var(--teal);
-  color:white;
-}
-
-.logout {
-  background:#34464b;
-  color:white;
-}
-
+.stat {padding:15px}
+.stat strong {display:block;font-size:27px}
+.stat span {font-size:11px;color:var(--muted)}
 .orders {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;
 }
-
-.order { padding:16px }
-
-.orderhead {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
+.order {padding:16px}
+.orderhead,.total {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
 }
-
-.orderid {
-  font-size:13px;
-  color:var(--muted);
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-
-.pill {
-  font-size:11px;
-  font-weight:bold;
-  padding:7px 9px;
-  border-radius:99px;
-  white-space:nowrap;
-  background:#34464b;
-  text-transform:uppercase;
-}
-
-.pill.pending {
-  background:#65451f;
-  color:#ffd49e;
-}
-
-.pill.accepted,.pill.preparing {
-  background:#234c68;
-  color:#c5e4ff;
-}
-
-.pill.ready,.pill.completed {
-  background:#1e5946;
-  color:#a9f3d2;
-}
-
-.service {
-  font-size:22px;
-  font-weight:800;
-  margin:12px 0 4px;
-}
-
-.dine { color:var(--bright) }
-.takeaway { color:var(--orange) }
-
-.meta {
-  font-size:13px;
-  line-height:1.6;
-}
-
-.rule {
-  height:1px;
-  background:var(--line);
-  margin:13px 0;
-}
-
-.itemsTitle {
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:.8px;
-}
-
+.service {font-size:21px;font-weight:bold;margin:12px 0 5px}
+.dine {color:var(--bright)}
+.takeaway {color:var(--orange)}
+.meta {font-size:13px;color:var(--muted);line-height:1.6}
 .item {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:8px 0;
-  border-bottom:1px solid #254149;
+  display:flex;justify-content:space-between;
+  padding:8px 0;border-bottom:1px solid var(--line);
   font-size:14px;
 }
-
-.qty {
-  font-weight:bold;
-  white-space:nowrap;
+.pill {
+  padding:7px 9px;border-radius:30px;
+  background:#34464b;font-size:11px;
 }
-
-.total {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:14px;
-}
-
-.total strong { font-size:20px }
-
-.action {
-  width:100%;
-  margin-top:14px;
-  background:var(--teal);
-  color:white;
-}
-
-.action.readyAction { background:#19734f }
-.action.doneAction { background:#246b64 }
-
+.total {margin-top:14px}
+.total strong {font-size:20px}
+.action {width:100%;margin-top:12px}
 .empty {
-  grid-column:1/-1;
-  text-align:center;
-  padding:38px 16px;
+  grid-column:1/-1;text-align:center;padding:35px;
+  border:1px dashed var(--line);border-radius:14px;
   color:var(--muted);
-  border:1px dashed var(--line);
-  border-radius:16px;
 }
-
-.error {
-  color:#ffaaaa;
-  font-size:13px;
-}
-
-#login {
-  max-width:430px;
-  margin:45px auto;
-}
-
-#login input {
-  display:block;
-  width:100%;
-  margin:10px 0;
-  background:#0a2026;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px;
-  color:white;
-}
-
-#login button {
-  width:100%;
-  background:var(--teal);
-  color:white;
-  margin-top:8px;
-}
-
-.hidden { display:none!important }
-
+.toolbar {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.filter {background:#17353c;color:white}
+.filter.active {background:var(--teal)}
+#login {max-width:430px;margin:45px auto}
 @media(max-width:680px) {
-  .stats { grid-template-columns:repeat(2,1fr) }
-  .orders { grid-template-columns:1fr }
-  .brand h1 { font-size:19px }
-  .service { font-size:20px }
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .orders {grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="top">
-    <div class="brand">
+    <div>
       <h1>TWILIGHT KITCHEN</h1>
       <p>GOOD FOOD • GOOD MOOD • GOOD TIMES</p>
     </div>
     <div class="live">
-      <span class="dot"></span>
       <span id="liveLabel">OFFLINE</span>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="login" class="panel">
-    <h2>Kitchen team login</h2>
-    <p class="muted">Sign in to view and manage restaurant orders.</p>
-    <input id="email" type="email" placeholder="Admin email" autocomplete="username">
-    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
-    <button id="loginBtn">Sign in</button>
-    <p id="loginMessage" class="error"></p>
-  </section>
 
-  <section id="dashboard" class="hidden">
-    <div class="stats">
-      <div class="stat new">
-        <strong id="newCount">0</strong>
-        <span>NEW ORDERS</span>
-      </div>
-      <div class="stat cooking">
-        <strong id="cookingCount">0</strong>
-        <span>PREPARING</span>
-      </div>
-      <div class="stat ready">
-        <strong id="readyCount">0</strong>
-        <span>READY</span>
-      </div>
-      <div class="stat done">
-        <strong id="doneCount">0</strong>
-        <span>COMPLETED</span>
-      </div>
+<section id="login" class="panel">
+  <h2>Kitchen team login</h2>
+  <p class="muted">Sign in to manage restaurant orders.</p>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Admin email" autocomplete="username" required>
+
+    <input id="password" type="password"
+      placeholder="Admin password"
+      autocomplete="current-password" required>
+
+    <button id="loginBtn" class="primary" type="submit">
+      Sign in
+    </button>
+  </form>
+
+  <p id="loginMessage" class="error"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="newCount">0</strong>
+      <span>NEW ORDERS</span>
     </div>
+    <div class="stat">
+      <strong id="cookingCount">0</strong>
+      <span>PREPARING</span>
+    </div>
+    <div class="stat">
+      <strong id="readyCount">0</strong>
+      <span>READY</span>
+    </div>
+    <div class="stat">
+      <strong id="doneCount">0</strong>
+      <span>COMPLETED</span>
+    </div>
+  </div>
 
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <h2 style="margin-bottom:5px">Order control</h2>
-          <div id="connection" class="muted">Connecting to live orders…</div>
-        </div>
-        <button id="logoutBtn" class="logout">Log out</button>
+  <div class="panel">
+    <div class="orderhead">
+      <div>
+        <h2>Order control</h2>
+        <p id="connection" class="muted">Connecting...</p>
       </div>
+      <button id="logoutBtn" class="logout">Log out</button>
     </div>
+  </div>
 
-    <div class="toolbar">
-      <input id="search" class="search" type="search" placeholder="Search order, table or customer">
-      <button class="filter active" data-filter="all">All</button>
-      <button class="filter" data-filter="pending">New</button>
-      <button class="filter" data-filter="preparing">Preparing</button>
-      <button class="filter" data-filter="ready">Ready</button>
-    </div>
+  <div class="toolbar">
+    <input id="search" type="search"
+      placeholder="Search order, table or pickup code">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="pending">New</button>
+    <button class="filter" data-filter="preparing">Preparing</button>
+    <button class="filter" data-filter="ready">Ready</button>
+  </div>
 
-    <div id="orders" class="orders"></div>
-  </section>
+  <div id="orders" class="orders"></div>
+</section>
+
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore, collection, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  doc,
+  updateDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
@@ -407,83 +222,305 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const $ = (id) => document.getElementById(id);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const $ = id => document.getElementById(id);
 
 let stop = null;
 let orders = [];
-let filter = "all";
+let activeFilter = "all";
 
-$("loginBtn").onclick = async () => {
+function showError(error) {
+  console.error(error);
+  return error.code
+    ? error.code + ": " + error.message
+    : error.message;
+}
+
+// LOGIN
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
   $("loginMessage").textContent = "";
   $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing in...";
+
   try {
-    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-  } catch (e) {
-    $("loginMessage").textContent = "Login failed: " + e.message;
+    await signInWithEmailAndPassword(
+      auth,
+      $("email").value.trim(),
+      $("password").value
+    );
+  } catch (error) {
+    $("loginMessage").textContent = showError(error);
   } finally {
     $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Sign in";
+  }
+});
+
+// LOGOUT
+$("logoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert(showError(error));
   }
 };
 
-$("logoutBtn").onclick = () => signOut(auth);
-$("search").oninput = render;
+// AUTHENTICATION
+onAuthStateChanged(auth, user => {
+  if (stop) {
+    stop();
+    stop = null;
+  }
 
-document.querySelectorAll(".filter").forEach(b => {
-  b.onclick = () => {
-    filter = b.dataset.filter;
-    document.querySelectorAll(".filter").forEach(x => x.classList.toggle("active", x === b));
+  if (user) {
+    $("login").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("liveLabel").textContent = "CONNECTING";
+    startListening();
+  } else {
+    $("dashboard").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    $("liveLabel").textContent = "OFFLINE";
+    orders = [];
+  }
+}, error => {
+  $("loginMessage").textContent = showError(error);
+});
+
+// LIVE ORDERS
+function startListening() {
+  $("connection").textContent = "Connecting to Firebase...";
+
+  stop = onSnapshot(
+    collection(db, "orders"),
+    snapshot => {
+      orders = snapshot.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+
+      orders.sort((a,b) =>
+        (b.createdAt?.seconds || 0) -
+        (a.createdAt?.seconds || 0)
+      );
+
+      $("liveLabel").textContent = "LIVE";
+      $("connection").textContent =
+        "Connected • " + orders.length + " total orders";
+
+      render();
+    },
+    error => {
+      $("liveLabel").textContent = "ERROR";
+      $("connection").textContent =
+        "Database error: " + error.message;
+      console.error(error);
+    }
+  );
+}
+
+// UPDATE STATUS
+async function setStatus(order, status, button) {
+  button.disabled = true;
+  button.textContent = "Updating...";
+
+  try {
+    await updateDoc(doc(db, "orders", order.id), {
+      status,
+      updatedAt: serverTimestamp()
+    });
+
+    // Keep the customer's tracking document synchronized.
+    if (order.trackingId) {
+      const trackingRef = doc(db, "tracking", order.trackingId);
+      const trackingSnap = await getDoc(trackingRef);
+
+      if (trackingSnap.exists()) {
+        await updateDoc(trackingRef, {
+          status,
+          updatedAt: serverTimestamp()
+        });
+      }
+    }
+
+  } catch (error) {
+    alert("Status update failed: " + showError(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Update status";
+  }
+}
+
+// FILTERS
+document.querySelectorAll(".filter").forEach(button => {
+  button.onclick = () => {
+    activeFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(b =>
+      b.classList.toggle("active", b === button)
+    );
+
     render();
   };
 });
 
-const el = (tag, cls, txt) => {
-  const x = document.createElement(tag);
-  if (cls) x.className = cls;
-  if (txt !== undefined) x.textContent = txt;
-  return x;
-};
-
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    $("login").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("liveLabel").textContent = "LIVE";
-    startListening();
-  } else {
-    if (stop) { stop(); stop = null; }
-    $("dashboard").classList.add("hidden");
-    $("login").classList.remove("hidden");
-    $("liveLabel").textContent = "OFFLINE";
-  }
-});
-
-function startListening() {
-  if (stop) stop();
-  stop = onSnapshot(collection(db, "orders"), (snap) => {
-    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    orders.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-    $("connection").textContent = "Connected • " + orders.length + " total orders";
-    render();
-  }, (err) => {
-    $("connection").textContent = "Error: " + err.message;
-  });
-}
-
-async function setStatus(id, status) {
-  await updateDoc(doc(db, "orders", id), {
-    status,
-    updatedAt: serverTimestamp()
-  });
-}
+$("search").addEventListener("input", render);
 
 function render() {
-  const q = $("search").value.trim().toLowerCase();
+  const query = $("search").value.trim().toLowerCase();
+  const container = $("orders");
 
-  let newC = 0, cookC = 0, readyC = 0, doneC = 0;
-  orders.forEach(o => {
-    const s = (o.status || "pending").toLowerCase();
-    if (s === "pending") newC++;
-    else if (s === "accepted" || s === "preparing") cookC++;
-    else if (s === "ready") readyC++;
+  let newCount = 0;
+  let cookingCount = 0;
+  let readyCount = 0;
+  let doneCount = 0;
+
+  orders.forEach(order => {
+    const status = (order.status || "pending").toLowerCase();
+
+    if (status === "pending") newCount++;
+    if (status === "accepted" || status === "preparing") cookingCount++;
+    if (status === "ready") readyCount++;
+    if (status === "completed") doneCount++;
+  });
+
+  $("newCount").textContent = newCount;
+  $("cookingCount").textContent = cookingCount;
+  $("readyCount").textContent = readyCount;
+  $("doneCount").textContent = doneCount;
+
+  container.innerHTML = "";
+
+  const filtered = orders.filter(order => {
+    const status = (order.status || "pending").toLowerCase();
+
+    const matchesFilter =
+      activeFilter === "all" ||
+      (activeFilter === "preparing"
+        ? status === "preparing" || status === "accepted"
+        : status === activeFilter);
+
+    const text = [
+      order.id,
+      order.tableNumber,
+      order.pickupCode,
+      order.orderType,
+      ...(order.items || []).map(item => item.name)
+    ].join(" ").toLowerCase();
+
+    return matchesFilter && text.includes(query);
+  });
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="empty">No orders found.</div>';
+    return;
+  }
+
+  filtered.forEach(order => {
+    const card = document.createElement("article");
+    card.className = "order";
+
+    const status = (order.status || "pending").toLowerCase();
+    const takeaway = order.orderType === "takeaway";
+
+    const heading = document.createElement("div");
+    heading.className = "orderhead";
+
+    const id = document.createElement("span");
+    id.className = "muted";
+    id.textContent = "ORDER #" + order.id.slice(0,8);
+
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = status.toUpperCase();
+
+    heading.append(id,pill);
+    card.append(heading);
+
+    const service = document.createElement("div");
+    service.className = "service " +
+      (takeaway ? "takeaway" : "dine");
+
+    service.textContent = takeaway
+      ? "TAKEAWAY"
+      : "DINE-IN";
+
+    card.append(service);
+
+    const details = document.createElement("div");
+    details.className = "meta";
+    details.textContent = takeaway
+      ? "Pickup code: " + (order.pickupCode || "N/A")
+      : "Table: " + (order.tableNumber || "N/A");
+
+    card.append(details);
+
+    const line = document.createElement("hr");
+    line.style.borderColor = "#29474d";
+    card.append(line);
+
+    const label = document.createElement("p");
+    label.className = "muted";
+    label.textContent = "ORDER ITEMS";
+    card.append(label);
+
+    (order.items || []).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const name = document.createElement("span");
+      name.textContent = item.name || "Food item";
+
+      const quantity = document.createElement("strong");
+      quantity.textContent = "× " + (item.quantity || 1);
+
+      row.append(name,quantity);
+      card.append(row);
+    });
+
+    const total = document.createElement("div");
+    total.className = "total";
+
+    const totalLabel = document.createElement("span");
+    totalLabel.textContent = "TOTAL";
+
+    const amount = document.createElement("strong");
+    amount.textContent = "₹" + Number(order.total || 0);
+
+    total.append(totalLabel,amount);
+    card.append(total);
+
+    const next = {
+      pending: "accepted",
+      accepted: "preparing",
+      preparing: "ready",
+      ready: "completed"
+    }[status];
+
+    if (next) {
+      const button = document.createElement("button");
+      button.className = "primary action";
+      button.textContent = "Mark as " + next.toUpperCase();
+
+      button.onclick = () =>
+        setStatus(order,next,button);
+
+      card.append(button);
+    } else {
+      const done = document.createElement("p");
+      done.className = "muted";
+      done.textContent = "Order completed";
+      card.append(done);
+    }
+
+    container.append(card);
+  });
+}
+</script>
+
+</body>
+</html>
