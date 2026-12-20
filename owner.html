@@ -1010,6 +1010,106 @@ document.getElementById("saveMenuItem").addEventListener("click", async () => {
     button.disabled = false;
   }
 });
+  // IMPORT EXISTING TWILIGHT MENU
+
+document.getElementById("importMenuBtn").addEventListener("click", async () => {
+  const button = document.getElementById("importMenuBtn");
+  const message = document.getElementById("menuMessage");
+
+  if (!confirm("Import all 50 Twilight menu items?")) return;
+
+  button.disabled = true;
+  message.textContent = "Importing menu...";
+
+  try {
+    const existing = await getDocs(collection(db, "menu"));
+
+    if (!existing.empty) {
+      message.textContent = "Import stopped: Menu already contains items.";
+      return;
+    }
+
+    const foods = [
+      ["Veg Manchow Soup",79,"Soups","Veg"],
+      ["Chicken Manchow Soup",99,"Soups","Non-Veg"],
+      ["Pasta Veg with Alfredo Sauce",179,"Pasta","Veg"],
+      ["Pasta Chicken with Alfredo Sauce",229,"Pasta","Non-Veg"],
+      ["Classic Veg Grill Sandwich",109,"Sandwiches","Veg"],
+      ["Classic Chicken Grill Sandwich",139,"Sandwiches","Non-Veg"],
+      ["Classic Veg Burger",109,"Burgers","Veg"],
+      ["Classic Chicken Burger",139,"Burgers","Non-Veg"],
+      ["Veg Momos",89,"Momos","Veg"],
+      ["Chicken Fried Momos",129,"Momos","Non-Veg"],
+      ["Classic Veg Soupy Maggie",69,"Maggie","Veg"],
+      ["Classic Egg Soupy Maggie",79,"Maggie","Egg"],
+      ["Classic Chicken Soupy Maggie",119,"Maggie","Non-Veg"],
+      ["Thread Paneer (2pcs)",139,"Veg Starters","Veg"],
+      ["Palak Cheese Balls (8pcs)",139,"Veg Starters","Veg"],
+      ["Crispy Chilly Potato",149,"Veg Starters","Veg"],
+      ["Retro Gobi",169,"Veg Starters","Veg"],
+      ["Crispy Corn",169,"Veg Starters","Veg"],
+      ["Thread Chicken (2pcs)",139,"Chicken Starters","Non-Veg"],
+      ["Chilli Wings (6pcs)",229,"Chicken Starters","Non-Veg"],
+      ["Drums of Heaven (5pcs)",249,"Chicken Starters","Non-Veg"],
+      ["Peri Peri Chicken",249,"Chicken Starters","Non-Veg"],
+      ["Mangolean Chicken",249,"Chicken Starters","Non-Veg"],
+      ["Retro Chicken",249,"Chicken Starters","Non-Veg"],
+      ["Spicy Yogurt Chicken",249,"Chicken Starters","Non-Veg"],
+      ["Saucy Toss Pepper Chicken",259,"Chicken Starters","Non-Veg"],
+      ["David Chicken",279,"Chicken Starters","Non-Veg"],
+      ["Bagara with Gutti Vankaya",189,"Bagara Specials","Veg"],
+      ["Bagara with Konaseema Kodi Vepudu",210,"Bagara Specials","Non-Veg"],
+      ["Bagara with Chicken Joint",249,"Bagara Specials","Non-Veg"],
+      ["Bagara with Mughlai Chicken",289,"Bagara Specials","Non-Veg"],
+      ["Bagara with Prawns Fry",289,"Bagara Specials","Non-Veg"],
+      ["Retro Prawns",299,"Fish & Prawns","Non-Veg"],
+      ["Loose Prawns",329,"Fish & Prawns","Non-Veg"],
+      ["Retro Fish",299,"Fish & Prawns","Non-Veg"],
+      ["Apollo Fish",299,"Fish & Prawns","Non-Veg"],
+      ["David Fish",339,"Fish & Prawns","Non-Veg"],
+      ["Curd Rice",119,"Rice","Veg"],
+      ["Plain Omelete",79,"Egg Starters","Egg"],
+      ["Bread Omelete",99,"Egg Starters","Egg"],
+      ["Retro Egg",179,"Egg Starters","Egg"],
+      ["Spicy Yogurt Egg",179,"Egg Starters","Egg"],
+      ["French Fries",79,"Fries","Veg"],
+      ["Peri Peri Fries",89,"Fries","Veg"],
+      ["Veg Fried Rice",90,"Fried Rice","Veg"],
+      ["Egg Fried Rice",129,"Fried Rice","Egg"],
+      ["Chicken Fried Rice",159,"Fried Rice","Non-Veg"],
+      ["Veg Noodles",90,"Noodles","Veg"],
+      ["Egg Noodles",129,"Noodles","Egg"],
+      ["Chicken Noodles",159,"Noodles","Non-Veg"]
+    ];
+
+    const batch = writeBatch(db);
+
+    foods.forEach(([name, price, category, type]) => {
+      const itemRef = doc(collection(db, "menu"));
+
+      batch.set(itemRef, {
+        name,
+        price,
+        category,
+        type,
+        imageUrl: "",
+        available: true,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    });
+
+    await batch.commit();
+
+    message.textContent = "Successfully imported " + foods.length + " menu items!";
+    button.textContent = "Menu Imported";
+
+  } catch (error) {
+    message.textContent = "Import failed: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
 
 </body>
