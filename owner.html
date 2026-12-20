@@ -873,7 +873,38 @@ document.getElementById("reportSales").textContent =
   "₹" + sum(todayCompleted).toFixed(0);
     
   }
-  
+  function renderMenuItems() {
+  const container = document.getElementById("menuItemsList");
+  container.innerHTML = "";
+
+  if (!menuItems.length) {
+    container.textContent = "No menu items found yet.";
+    return;
+  }
+
+  menuItems.forEach(item => {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "padding:14px; margin:10px 0; border:1px solid #e4e9df; border-radius:10px; background:#fff;";
+
+    const name = document.createElement("h3");
+    name.textContent = item.name || "Unnamed item";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "₹" + item.price + " | " +
+      (item.category || "Other") + " | " +
+      (item.type || "Veg");
+
+    const status = document.createElement("p");
+    status.textContent =
+      item.available === false ? "Out of Stock" : "Available";
+
+    card.append(name, details, status);
+    container.appendChild(card);
+  });
+  }
   // MENU MANAGEMENT
 document.getElementById("saveMenuItem").addEventListener("click", async () => {
   const message = document.getElementById("menuMessage");
