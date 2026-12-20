@@ -886,7 +886,7 @@ document.getElementById("reportSales").textContent =
     const card = document.createElement("div");
 
     card.style.cssText =
-      "padding:14px; margin:10px 0; border:1px solid #e4e9df; border-radius:10px; background:#fff;";
+      "padding:14px;margin:10px 0;border:1px solid #e4e9df;border-radius:10px;background:white;";
 
     const name = document.createElement("h3");
     name.textContent = item.name || "Unnamed item";
@@ -901,7 +901,48 @@ document.getElementById("reportSales").textContent =
     status.textContent =
       item.available === false ? "Out of Stock" : "Available";
 
-    card.append(name, details, status);
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => {
+      editingMenuId = item.id;
+      document.getElementById("menuItemName").value = item.name || "";
+      document.getElementById("menuItemPrice").value = item.price || "";
+      document.getElementById("menuItemCategory").value = item.category || "";
+      document.getElementById("menuItemType").value = item.type || "Veg";
+      document.getElementById("menuItemImage").value = item.imageUrl || "";
+      document.getElementById("saveMenuItem").textContent = "Update Menu Item";
+    };
+
+    const toggle = document.createElement("button");
+    toggle.textContent =
+      item.available === false ? "Mark Available" : "Mark Out of Stock";
+
+    toggle.onclick = async () => {
+      try {
+        await updateDoc(doc(db, "menu", item.id), {
+          available: item.available === false,
+          updatedAt: serverTimestamp()
+        });
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.style.background = "#a33";
+
+    remove.onclick = async () => {
+      if (!confirm("Delete " + item.name + "?")) return;
+
+      try {
+        await deleteDoc(doc(db, "menu", item.id));
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    card.append(name, details, status, edit, toggle, remove);
     container.appendChild(card);
   });
   }
