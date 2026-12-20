@@ -902,7 +902,15 @@ document.getElementById("reportSales").textContent =
     return;
   }
 
-  menuItems.forEach(item => {
+  const searchText =
+  document.getElementById("menuSearchInput").value.trim().toLowerCase();
+
+const filteredItems = menuItems.filter(item =>
+  (item.name || "").toLowerCase().includes(searchText) ||
+  (item.category || "").toLowerCase().includes(searchText)
+);
+
+filteredItems.forEach(item => {
     const card = document.createElement("div");
 
     card.style.cssText =
