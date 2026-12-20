@@ -420,7 +420,21 @@ if (stopMenuListening) {
 
     login.style.display = "none";
     dashboard.style.display = "block";
+stopMenuListening = onSnapshot(
+  collection(db, "menu"),
+  snapshot => {
+    menuItems = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
 
+    renderMenuItems();
+  },
+  error => {
+    document.getElementById("menuMessage").textContent =
+      "Menu loading failed: " + error.message;
+  }
+);
     stopListening = onSnapshot(
       collection(db, "orders"),
       snapshot => {
