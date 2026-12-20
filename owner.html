@@ -408,7 +408,10 @@ let editingMenuId = null;
       stopListening();
       stopListening = null;
     }
-
+if (stopMenuListening) {
+  stopMenuListening();
+  stopMenuListening = null;
+}
     if (!user) {
       login.style.display = "block";
       dashboard.style.display = "none";
