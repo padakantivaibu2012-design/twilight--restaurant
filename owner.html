@@ -946,11 +946,63 @@ document.getElementById("reportSales").textContent =
     container.appendChild(card);
   });
   }
-  // MENU MANAGEMENT
+  // MENU MANAGEMENT - SAVE ITEMS
+
 document.getElementById("saveMenuItem").addEventListener("click", async () => {
   const message = document.getElementById("menuMessage");
+  const button = document.getElementById("saveMenuItem");
 
-  message.textContent = "Checking menu setup...";
+  const name = document.getElementById("menuItemName").value.trim();
+  const price = Number(document.getElementById("menuItemPrice").value);
+  const category = document.getElementById("menuItemCategory").value.trim();
+  const type = document.getElementById("menuItemType").value;
+  const imageUrl = document.getElementById("menuItemImage").value.trim();
+
+  if (!name || !category || !Number.isFinite(price) || price <= 0) {
+    message.textContent = "Please enter a valid name, price and category.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Saving menu item...";
+
+  try {
+    const data = {
+      name,
+      price,
+      category,
+      type,
+      imageUrl,
+      updatedAt: serverTimestamp()
+    };
+
+    if (editingMenuId) {
+      await updateDoc(doc(db, "menu", editingMenuId), data);
+      message.textContent = "Menu item updated successfully!";
+    } else {
+      await addDoc(collection(db, "menu"), {
+        ...data,
+        available: true,
+        createdAt: serverTimestamp()
+      });
+      message.textContent = "Menu item added successfully!";
+    }
+
+    editingMenuId = null;
+
+    document.getElementById("menuItemName").value = "";
+    document.getElementById("menuItemPrice").value = "";
+    document.getElementById("menuItemCategory").value = "";
+    document.getElementById("menuItemType").value = "Veg";
+    document.getElementById("menuItemImage").value = "";
+
+    button.textContent = "+ Add Menu Item";
+
+  } catch (error) {
+    message.textContent = "Save failed: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
 </script>
 
