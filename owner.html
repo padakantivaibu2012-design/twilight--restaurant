@@ -400,6 +400,9 @@ li {
   let stopListening = null;
 let latestOrders = [];
 let activeHistoryType = "dine-in";
+  let stopMenuListening = null;
+let menuItems = [];
+let editingMenuId = null;
   onAuthStateChanged(auth, user => {
     if (stopListening) {
       stopListening();
