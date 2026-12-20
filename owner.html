@@ -974,6 +974,17 @@ filteredItems.forEach(item => {
     container.appendChild(card);
   });
   }
+  // MENU SEARCH BUTTON
+document.getElementById("menuSearchBtn").addEventListener("click", () => {
+  renderMenuItems();
+});
+
+// SEARCH USING ENTER KEY
+document.getElementById("menuSearchInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    renderMenuItems();
+  }
+});
   // MENU MANAGEMENT - SAVE ITEMS
 
 document.getElementById("saveMenuItem").addEventListener("click", async () => {
