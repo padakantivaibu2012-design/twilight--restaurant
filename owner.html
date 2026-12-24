@@ -1,377 +1,549 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Twilight | Owner Dashboard</title>
-  <style>
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twilight | Owner Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
 :root {
-  --green: #174c39;
-  --dark: #103728;
-  --cream: #f7f8f3;
-  --white: #ffffff;
-  --gold: #c6a875;
-  --text: #243b32;
-  --muted: #78877e;
-  --border: #e4e9df;
+  --gold:#c6a45c;
+  --gold-light:#d6b66f;
+  --black:#171612;
+  --black-soft:#24211b;
+  --cream:#f4f1e9;
+  --white:#ffffff;
+  --text:#29251e;
+  --muted:#8a8172;
+  --border:#e8dfcd;
+  --danger:#a9473f;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  padding: 20px;
-  background: var(--cream);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  margin:0;
+  padding:18px;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+.app-shell {
+  max-width:1100px;
+  margin:0 auto;
 }
 
 header {
-  background: linear-gradient(135deg, var(--dark), var(--green));
-  color: white;
-  padding: 25px;
-  border-radius: 16px;
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 5px 18px #10372820;
+  background:linear-gradient(135deg,#11100e,#30291e);
+  color:#f7f1e5;
+  padding:22px;
+  border:1px solid var(--gold);
+  border-bottom:3px solid var(--gold-light);
+  border-radius:16px;
+  box-shadow:0 5px 18px #30271920;
+}
+
+.header-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 
 h1 {
-  margin: 0 0 6px;
-  font-size: 27px;
+  margin:0 0 5px;
+  font-size:27px;
+  color:var(--gold-light);
+  letter-spacing:1px;
 }
 
-h2, h3 {
-  color: var(--green);
-}
+h2,h3 { color:#98763a; }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 16px;
-  margin-top: 22px;
-}
-
-.card {
-  background: var(--white);
-  padding: 20px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  box-shadow: 0 3px 12px #1037280d;
-  transition: 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: 0 6px 18px #10372818;
-  transform: translateY(-2px);
-}
-
-.value {
-  font-size: 27px;
-  font-weight: bold;
-  margin-top: 12px;
-  color: var(--green);
+header p {
+  margin:12px 0 0;
+  color:#e3d8c2;
 }
 
 .muted {
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
-input, button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border-radius: 9px;
-  font-size: 15px;
+.card {
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  box-shadow:0 3px 12px #3027190d;
 }
 
-input {
-  border: 1px solid var(--border);
-  background: white;
-  color: var(--text);
-  outline: none;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;
+  margin-top:20px;
 }
 
-input:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px #174c3915;
+.value {
+  font-size:27px;
+  font-weight:bold;
+  margin-top:12px;
+  color:#98763a;
+  overflow-wrap:anywhere;
+}
+
+input,select,button {
+  width:100%;
+  padding:12px;
+  margin-top:9px;
+  border-radius:9px;
+  font-size:15px;
+  font-family:inherit;
+}
+
+input,select {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--text);
+}
+
+input:focus,select:focus {
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #c6a45c20;
 }
 
 button {
-  background: var(--green);
-  color: white;
-  border: 0;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+  background:var(--black-soft);
+  color:var(--gold-light);
+  border:1px solid var(--gold);
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
 
-button:hover {
-  background: var(--dark);
+button:hover { background:#0f0e0c; }
+button:disabled { opacity:.6; cursor:wait; }
+
+#dashboard { display:none; }
+#login { margin-top:20px; }
+
+#message,#menuMessage {
+  margin-top:12px;
+  color:var(--danger);
+  overflow-wrap:anywhere;
 }
 
-#dashboard {
-  display: none;
+#menuToggle {
+  display:none;
+  width:auto;
+  min-width:48px;
+  margin:0;
+  font-size:23px;
+  padding:8px 13px;
 }
 
-#message {
-  margin-top: 12px;
-  color: #b33;
+#ownerNav {
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:var(--black);
+  border:1px solid var(--gold);
+  border-radius:12px;
 }
+
+#ownerNav.open {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+
+#ownerNav button {
+  margin:0;
+  text-align:left;
+  background:transparent;
+  border-color:#51452e;
+}
+
+#ownerNav button.active {
+  background:var(--gold);
+  color:var(--black);
+}
+
+.page-section { display:none; }
+.page-section.active { display:block; }
+
+.report-banner,.report-sales {
+  background:linear-gradient(135deg,#171612,#30291e);
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:18px;
+}
+
+.report-banner h2,.report-banner h3 {
+  color:var(--gold-light);
+  margin-top:0;
+}
+
+.report-banner p,.report-sales p {
+  color:#e3d8c2;
+}
+
+.report-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+
+.report-tile {
+  background:#f4f1e9;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.report-tile h2 { margin-bottom:0; }
+.report-sales { margin-top:14px; }
+
+.report-sales h2 {
+  color:var(--gold-light);
+  font-size:30px;
+  margin:8px 0 0;
+}
+
+.chart-wrap {
+  position:relative;
+  width:100%;
+  min-height:240px;
+  margin:12px 0 24px;
+}
+
+canvas { max-width:100%; }
 
 li {
-  margin: 10px 0;
-  padding: 12px;
-  background: white;
-  border-radius: 9px;
-  border: 1px solid var(--border);
+  margin:10px 0;
+  padding:12px;
+  background:#faf8f3;
+  border-radius:9px;
+  border:1px solid var(--border);
 }
 
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  header {
-    padding: 20px;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .card {
-    padding: 14px;
-  }
-
-  .value {
-    font-size: 23px;
-  }
+.history-tabs {
+  display:flex;
+  gap:10px;
+  margin-bottom:14px;
 }
 
-  </style>
+.history-tabs button { flex:1; }
+
+.history-tabs button.selected {
+  background:var(--gold);
+  color:var(--black);
+}
+
+.order-card,.menu-item-card {
+  padding:14px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#faf8f3;
+}
+
+.order-card h3,.menu-item-card h3 { margin-top:0; }
+
+.menu-actions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+
+.menu-actions button {
+  font-size:13px;
+  padding:10px 6px;
+}
+
+.menu-actions .delete-btn {
+  background:var(--danger);
+  border-color:var(--danger);
+  color:white;
+}
+
+.search-row {
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
+
+.search-row input {
+  flex:1;
+  min-width:0;
+}
+
+.search-row button {
+  width:auto;
+  min-width:90px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 10px;
+}
+
+.form-grid .full { grid-column:1/-1; }
+
+.logout-button { margin:20px 0; }
+
+@media(max-width:600px) {
+  body { padding:11px; }
+  header { padding:18px; }
+  h1 { font-size:23px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .card { padding:14px; }
+  .value { font-size:22px; }
+  #ownerNav.open { grid-template-columns:1fr 1fr; }
+  .report-grid { gap:9px; }
+  .report-tile { padding:12px; }
+  .search-row { flex-direction:column; }
+  .search-row button { width:100%; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-grid .full { grid-column:auto; }
+  .menu-actions { grid-template-columns:1fr; }
+  .chart-wrap { min-height:210px; }
+}
+</style>
 </head>
+
 <body>
+<div class="app-shell">
 
 <header>
-  <h1>TWILIGHT</h1>
-  <div>Owner Dashboard</div>
+  <div class="header-row">
+    <div>
+      <h1>TWILIGHT</h1>
+      <div>Owner Dashboard</div>
+    </div>
+
+    <button id="menuToggle" type="button"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+
   <p>Good Food • Good Mood • Good Times</p>
 </header>
 
-<section id="login" class="card" style="margin-top:20px">
+<nav id="ownerNav" aria-label="Owner dashboard navigation">
+  <button class="navBtn active" data-page="dashboardSection" type="button">
+    ▦ Dashboard
+  </button>
+
+  <button class="navBtn" data-page="analyticsSection" type="button">
+    ◫ Analytics
+  </button>
+
+  <button class="navBtn" data-page="historySection" type="button">
+    ▤ Order History
+  </button>
+
+  <button class="navBtn" data-page="menuSection" type="button">
+    ♨ Menu Management
+  </button>
+
+  <button id="navLogout" type="button">
+    ↪ Logout
+  </button>
+</nav>
+
+<section id="login" class="card">
   <h2>Owner Login</h2>
-  <input id="email" type="email" placeholder="Admin email">
-  <input id="password" type="password" placeholder="Password">
-  <button id="loginButton">Login</button>
-  <p id="message"></p>
+  <input id="email" type="email" placeholder="Admin email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginButton" type="button">Login</button>
+  <p id="message" role="status"></p>
 </section>
 
 <main id="dashboard">
+
+<!-- DASHBOARD PAGE -->
+
+<section id="dashboardSection" class="page-section active">
+
   <div class="grid">
+
     <div class="card">
       <div class="muted">Today's completed sales</div>
       <div class="value" id="todaySales">₹0</div>
     </div>
+
     <div class="card">
       <div class="muted">This month's completed sales</div>
       <div class="value" id="monthSales">₹0</div>
     </div>
+
     <div class="card">
       <div class="muted">Today's orders</div>
       <div class="value" id="todayOrders">0</div>
     </div>
+
     <div class="card">
       <div class="muted">Best-selling item</div>
       <div class="value" id="bestItem">—</div>
     </div>
-  </div>
-
-  
-<div class="card" style="margin-top:20px; background:#ffffff; border:1px solid #dce8e5; border-radius:14px; padding:20px;">
-
-  <div style="background:#07545e; color:white; padding:18px; border-radius:10px;">
-    <h2 style="margin:0;">TWILIGHT</h2>
-    <h3 style="margin:8px 0 0;">Today's Business Report</h3>
-    <p style="margin:5px 0 0; color:#d5e6e2;">Daily Restaurant Performance</p>
-  </div>
-
-  <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px;">
-
-    <div style="background:#edf5f2; padding:15px; border-radius:10px;">
-      <span>Total Orders</span>
-      <h2 id="reportTotal">0</h2>
-    </div>
-
-    <div style="background:#edf5f2; padding:15px; border-radius:10px;">
-      <span>Completed Orders</span>
-      <h2 id="reportCompleted">0</h2>
-    </div>
-
-    <div style="background:#f5f7f6; padding:15px; border-radius:10px;">
-      <span>Pending Orders</span>
-      <h2 id="reportPending">0</h2>
-    </div>
-
-    <div style="background:#f5f7f6; padding:15px; border-radius:10px;">
-      <span>Cancelled Orders</span>
-      <h2 id="reportCancelled">0</h2>
-    </div>
-
-    <div style="background:#edf5f2; padding:15px; border-radius:10px;">
-      <span>Dine-in Orders</span>
-      <h2 id="reportDineIn">0</h2>
-    </div>
-
-    <div style="background:#edf5f2; padding:15px; border-radius:10px;">
-      <span>Takeaway Orders</span>
-      <h2 id="reportTakeaway">0</h2>
-    </div>
 
   </div>
-
-  <div style="background:#07545e; color:white; padding:20px; border-radius:10px; margin-top:16px;">
-    <p style="margin:0; color:#d5e6e2;">TODAY'S COMPLETED SALES</p>
-    <h1 id="reportSales" style="font-size:30px; margin:10px 0;">₹0</h1>
-  </div>
-
-</div>
-  
-<div class="card" style="margin-top:20px">
-  <h2>📊 Business Analytics</h2>
-  <p class="muted">Live insights from Twilight orders</p>
-
-  <h3>Weekly Sales</h3>
-  <canvas id="salesChart"></canvas>
-
-  <h3>Order Types</h3>
-  <canvas id="orderTypeChart"></canvas>
-
-  <h3>Top 5 Best-Selling Items</h3>
-  <canvas id="popularChart"></canvas>
-
-  <h3>Order Status</h3>
-  <canvas id="statusChart"></canvas>
-</div>
-  
 
   <div class="card" style="margin-top:20px">
-  <h2>🏆 Today's Top 3 Best-Selling Items</h2>
-  <ol id="todayTopItems"></ol>
-</div>
 
-<div class="card" style="margin-top:20px">
-  <h2>🏆 This Month's Top 3 Best-Selling Items</h2>
-  <ol id="monthTopItems"></ol>
-</div>
+    <div class="report-banner">
+      <h2>TWILIGHT</h2>
+      <h3>Today's Business Report</h3>
+      <p>Daily Restaurant Performance</p>
+    </div>
 
-<div class="card" style="margin-top:20px; background:#ffffff; border:1px solid #dce8e5; border-radius:14px; padding:20px;">
-  <h2 style="color:#07545e;">📋 Order History</h2>
-  <p>View and manage previous restaurant orders.</p>
+    <div class="report-grid">
+      <div class="report-tile">Total Orders<h2 id="reportTotal">0</h2></div>
+      <div class="report-tile">Completed Orders<h2 id="reportCompleted">0</h2></div>
+      <div class="report-tile">Pending Orders<h2 id="reportPending">0</h2></div>
+      <div class="report-tile">Cancelled Orders<h2 id="reportCancelled">0</h2></div>
+      <div class="report-tile">Dine-in Orders<h2 id="reportDineIn">0</h2></div>
+      <div class="report-tile">Takeaway Orders<h2 id="reportTakeaway">0</h2></div>
+    </div>
 
-  
-<div style="display:flex; gap:10px; margin-bottom:14px;">
-  <button id="dineInTab" style="flex:1; background:#07545e; color:white; padding:12px; border:0; border-radius:8px;">
-    🍽️ Dine-in
-  </button>
+    <div class="report-sales">
+      <p>TODAY'S COMPLETED SALES</p>
+      <h2 id="reportSales">₹0</h2>
+    </div>
 
-  <button id="takeawayTab" style="flex:1; background:#edf5f2; color:#07545e; padding:12px; border:0; border-radius:8px;">
-    🥡 Takeaway
-  </button>
-</div>
-
-<select id="historyFilter" style="width:100%; padding:12px; border:1px solid #dce8e5; border-radius:8px;">
-  <option value="today">Today</option>
-  <option value="week">This Week</option>
-  <option value="month">This Month</option>
-  <option value="all">All Orders</option>
-</select>
-  
-
-  <div id="orderHistory" style="margin-top:16px;">
-    Loading order history...
   </div>
-</div>
-  
-<div class="card" style="margin-top:20px; background:#ffffff; border:1px solid #dce8e5; border-radius:14px; padding:20px;">
+</section>
 
-  <h2 style="color:#07545e;">🍽️ Menu Management</h2>
-  <p>Add new dishes and manage existing menu items.</p>
+<!-- ANALYTICS PAGE -->
 
-  <input id="menuItemName" type="text" placeholder="Food item name"
-    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+<section id="analyticsSection" class="page-section">
 
-  <input id="menuItemPrice" type="number" min="0" placeholder="Price (₹)"
-    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+  <div class="card" style="margin-top:20px">
+    <h2>Business Analytics</h2>
+    <p class="muted">Live insights from Twilight orders</p>
 
-  <input id="menuItemCategory" type="text" placeholder="Category (e.g. Burgers)"
-    style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+    <h3>Weekly Sales</h3>
+    <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
 
-  <input id="menuItemImage" type="url"
-  placeholder="Food image URL (optional)"
-  style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
-  <select id="menuItemType"
-  style="width:100%; padding:12px; margin:8px 0;">
-  <option value="Veg">Veg</option>
-  <option value="Non-Veg">Non-Veg</option>
-  <option value="Egg">Egg</option>
-  </select>
+    <h3>Order Types</h3>
+    <div class="chart-wrap"><canvas id="orderTypeChart"></canvas></div>
 
-  <button id="saveMenuItem" style="width:100%; padding:13px; margin-top:10px; background:#07545e; color:white; border:0; border-radius:8px;">
-    + Add Menu Item
-  </button>
+    <h3>Top 5 Best-Selling Items</h3>
+    <div class="chart-wrap"><canvas id="popularChart"></canvas></div>
 
-  <p id="menuMessage"></p>
-
-  <hr style="border:0; border-top:1px solid #dce8e5; margin:20px 0;">
-
-  <h3 style="color:#07545e;">Existing Menu Items</h3>
-  <button id="importMenuBtn"
-  style="background:#123f3c;color:white;padding:12px 18px;border:0;border-radius:8px;margin:10px 0;">
-  Import Existing 50 Menu Items
-  </button>
-  <div style="display:flex;gap:8px;margin:15px 0;">
-  <input
-    type="search"
-    id="menuSearchInput"
-    placeholder="Search food item or category..."
-    style="flex:1;min-width:0;padding:12px;border:1px solid #ccc;border-radius:8px;"
-  >
-
-  <button
-    id="menuSearchBtn"
-    style="background:#123f3c;color:white;padding:12px 18px;border:0;border-radius:8px;">
-    Search
-  </button>
+    <h3>Order Status</h3>
+    <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
   </div>
-  <div id="menuItemsList">Loading menu...</div>
 
-</div>
-  
-  <button id="logoutButton" style="margin-top:20px">Logout</button>
+  <div class="card" style="margin-top:20px">
+    <h2>Today's Top 3 Best-Selling Items</h2>
+    <ol id="todayTopItems"></ol>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>This Month's Top 3 Best-Selling Items</h2>
+    <ol id="monthTopItems"></ol>
+  </div>
+
+</section>
+
+<!-- ORDER HISTORY PAGE -->
+
+<section id="historySection" class="page-section">
+
+  <div class="card" style="margin-top:20px">
+    <h2>Order History</h2>
+    <p class="muted">View previous restaurant orders.</p>
+
+    <div class="history-tabs">
+      <button id="dineInTab" class="selected" type="button">Dine-in</button>
+      <button id="takeawayTab" type="button">Takeaway</button>
+    </div>
+
+    <select id="historyFilter">
+      <option value="today">Today</option>
+      <option value="week">This Week</option>
+      <option value="month">This Month</option>
+      <option value="all">All Orders</option>
+    </select>
+
+    <div id="orderHistory" style="margin-top:16px">
+      Loading order history...
+    </div>
+  </div>
+
+</section>
+
+<!-- MENU MANAGEMENT PAGE -->
+
+<section id="menuSection" class="page-section">
+
+  <div class="card" style="margin-top:20px">
+    <h2>Menu Management</h2>
+    <p class="muted">Add new dishes and manage existing menu items.</p>
+
+    <div class="form-grid">
+      <input id="menuItemName" type="text" placeholder="Food item name">
+      <input id="menuItemPrice" type="number" min="0" placeholder="Price (₹)">
+      <input id="menuItemCategory" type="text" placeholder="Category (e.g. Burgers)">
+
+      <select id="menuItemType">
+        <option value="Veg">Veg</option>
+        <option value="Non-Veg">Non-Veg</option>
+        <option value="Egg">Egg</option>
+      </select>
+
+      <input id="menuItemImage" class="full" type="url"
+        placeholder="Food image URL (optional)">
+    </div>
+
+    <button id="saveMenuItem" type="button">+ Add Menu Item</button>
+    <p id="menuMessage" role="status"></p>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+
+    <h3>Existing Menu Items</h3>
+
+    <button id="importMenuBtn" type="button">
+      Import Existing Menu Items
+    </button>
+
+    <div class="search-row">
+      <input type="search" id="menuSearchInput"
+        placeholder="Search food item or category...">
+      <button id="menuSearchBtn" type="button">Search</button>
+    </div>
+
+    <div id="menuItemsList">Loading menu...</div>
+  </div>
+
+</section>
+
+<button id="logoutButton" class="logout-button" type="button">
+  Logout
+</button>
+
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</div>
 <script type="module">
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  import {
-    getAuth, signInWithEmailAndPassword,
-    onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  import {
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
   getFirestore,
   collection,
   onSnapshot,
@@ -380,145 +552,274 @@ li {
   deleteDoc,
   doc,
   serverTimestamp,
-    getDocs,
+  getDocs,
   writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
-    authDomain: "twilight-web-f7708.firebaseapp.com",
-    projectId: "twilight-web-f7708",
-    storageBucket: "twilight-web-f7708.firebasestorage.app",
-    messagingSenderId: "868211621618",
-    appId: "1:868211621618:web:6ab243b2fdcac22df11a6b"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyCvkhV6mVX72cVXsQPPX4ubLA3UYe8bPNk",
+  authDomain: "twilight-web-f7708.firebaseapp.com",
+  projectId: "twilight-web-f7708",
+  storageBucket: "twilight-web-f7708.firebasestorage.app",
+  messagingSenderId: "868211621618",
+  appId: "1:868211621618:web:6ab243b2fdcac22df11a6b"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-  const login = document.getElementById("login");
-  const dashboard = document.getElementById("dashboard");
-  const message = document.getElementById("message");
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const menuToggle = document.getElementById("menuToggle");
+const ownerNav = document.getElementById("ownerNav");
 
-  document.getElementById("loginButton").onclick = async () => {
-    message.textContent = "";
-    try {
-      await signInWithEmailAndPassword(
-        auth,
-        document.getElementById("email").value.trim(),
-        document.getElementById("password").value
-      );
-    } catch (error) {
-      message.textContent = "Login failed: " + error.message;
-    }
-  };
+let stopListening = null;
+let stopMenuListening = null;
 
-  document.getElementById("logoutButton").onclick =
-    () => signOut(auth);
-
-  let stopListening = null;
 let latestOrders = [];
-let activeHistoryType = "dine-in";
-  let stopMenuListening = null;
 let menuItems = [];
 let editingMenuId = null;
-  onAuthStateChanged(auth, user => {
-    if (stopListening) {
-      stopListening();
-      stopListening = null;
-    }
-if (stopMenuListening) {
-  stopMenuListening();
-  stopMenuListening = null;
-}
-    if (!user) {
-      login.style.display = "block";
-      dashboard.style.display = "none";
-      return;
-    }
+let activeHistoryType = "dine-in";
 
-    login.style.display = "none";
-    dashboard.style.display = "block";
-stopMenuListening = onSnapshot(
-  collection(db, "menu"),
-  snapshot => {
-    menuItems = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+let salesChartInstance = null;
+let orderTypeChartInstance = null;
+let popularChartInstance = null;
+let statusChartInstance = null;
 
-    renderMenuItems();
-  },
-  error => {
-    document.getElementById("menuMessage").textContent =
-      "Menu loading failed: " + error.message;
-  }
-);
-    stopListening = onSnapshot(
-      collection(db, "orders"),
-      snapshot => {
-        
 
-const orders = snapshot.docs.map(doc => doc.data());
+// OWNER LOGIN
 
-latestOrders = orders;
+document.getElementById("loginButton").addEventListener("click", async () => {
 
-showReport(orders);
- renderCharts(orders);
-displayOrderHistory(orders);
-        
-        
-      },
-      error => {
-        document.getElementById("summary").textContent =
-          "Could not load orders: " + error.message;
-      }
+  message.textContent = "";
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
     );
+
+  } catch (error) {
+    message.textContent = "Login failed: " + error.message;
+  }
+
+});
+
+
+// LOGOUT
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+  signOut(auth);
+});
+
+document.getElementById("navLogout").addEventListener("click", () => {
+  signOut(auth);
+});
+
+
+// OPEN AND CLOSE NAVIGATION
+
+menuToggle.addEventListener("click", () => {
+
+  const isOpen = ownerNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
+
+// NAVIGATION PAGE SWITCHING
+
+document.querySelectorAll(".navBtn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".page-section").forEach(section => {
+      section.classList.remove("active");
+    });
+
+    document.getElementById(button.dataset.page).classList.add("active");
+
+    document.querySelectorAll(".navBtn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    ownerNav.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    if (
+      button.dataset.page === "analyticsSection" &&
+      latestOrders.length
+    ) {
+      renderCharts(latestOrders);
+    }
+
   });
-  
+
+});
+
+
+// FIREBASE AUTHENTICATION LISTENER
+
+onAuthStateChanged(auth, user => {
+
+  if (stopListening) {
+    stopListening();
+    stopListening = null;
+  }
+
+  if (stopMenuListening) {
+    stopMenuListening();
+    stopMenuListening = null;
+  }
+
+  ownerNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+
+  menuToggle.style.display = user ? "block" : "none";
+
+  if (!user) {
+
+    login.style.display = "block";
+    dashboard.style.display = "none";
+
+    latestOrders = [];
+    menuItems = [];
+
+    return;
+  }
+
+  login.style.display = "none";
+  dashboard.style.display = "block";
+
+
+  // MENU LISTENER
+
+  stopMenuListening = onSnapshot(
+    collection(db, "menu"),
+
+    snapshot => {
+
+      menuItems = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      renderMenuItems();
+
+    },
+
+    error => {
+
+      document.getElementById("menuMessage").textContent =
+        "Menu loading failed: " + error.message;
+
+    }
+  );
+
+
+  // ORDER LISTENER
+
+  stopListening = onSnapshot(
+    collection(db, "orders"),
+
+    snapshot => {
+
+      latestOrders = snapshot.docs.map(orderDoc => ({
+        id: orderDoc.id,
+        ...orderDoc.data()
+      }));
+
+      showReport(latestOrders);
+      renderCharts(latestOrders);
+      displayOrderHistory(latestOrders);
+
+    },
+
+    error => {
+
+      message.textContent =
+        "Could not load orders: " + error.message;
+
+    }
+  );
+
+});
+
+
+// DATE FORMAT
+
+function dateKey(date) {
+
+  return date.toLocaleDateString("en-CA", {
+    timeZone: "Asia/Kolkata"
+  });
+
+}
+
+
+// ORDER HISTORY
+
 function displayOrderHistory(orders) {
+
   const container = document.getElementById("orderHistory");
   const filter = document.getElementById("historyFilter").value;
 
   const now = new Date();
-
-  const today = now.toLocaleDateString("en-CA", {
-    timeZone: "Asia/Kolkata"
-  });
-
+  const today = dateKey(now);
   const month = today.slice(0, 7);
 
   const filteredOrders = orders.filter(order => {
-    if (!order.createdAt?.toDate) return false;
-if (order.orderType !== activeHistoryType) return false;
+
+    if (
+      !order.createdAt?.toDate ||
+      order.orderType !== activeHistoryType
+    ) {
+      return false;
+    }
+
     const date = order.createdAt.toDate();
+    const orderDate = dateKey(date);
 
-    const orderDate = date.toLocaleDateString("en-CA", {
-      timeZone: "Asia/Kolkata"
-    });
-
-    if (filter === "today") return orderDate === today;
+    if (filter === "today") {
+      return orderDate === today;
+    }
 
     if (filter === "month") {
       return orderDate.slice(0, 7) === month;
     }
 
     if (filter === "week") {
+
       const start = new Date(now);
       start.setDate(now.getDate() - 6);
+      start.setHours(0, 0, 0, 0);
 
       return date >= start && orderDate <= today;
     }
 
     return true;
+
   });
 
   container.innerHTML = "";
 
   if (!filteredOrders.length) {
+
     container.textContent = "No orders found for this period.";
     return;
+
   }
 
   filteredOrders.sort((a, b) =>
@@ -526,172 +827,223 @@ if (order.orderType !== activeHistoryType) return false;
   );
 
   filteredOrders.forEach(order => {
-    const card = document.createElement("div");
 
-    card.style.cssText =
-      "padding:14px; margin-bottom:12px; border:1px solid #dce8e5; border-radius:10px; background:#f8fbfa;";
+    const card = document.createElement("div");
+    card.className = "order-card";
 
     const date = order.createdAt.toDate();
 
     const heading = document.createElement("h3");
+
     heading.textContent =
       order.orderType === "dine-in"
         ? "Dine-in — Table " + (order.tableNumber || "N/A")
-        : "Takeaway Order";
+        : "Takeaway Order — " + (order.pickupCode || "");
 
     const details = document.createElement("p");
+
     details.textContent =
       date.toLocaleString("en-IN") +
-      " | " + (order.status || "pending").toUpperCase();
+      " | " +
+      (order.status || "pending").toUpperCase();
 
     const items = document.createElement("p");
+
     items.textContent = (order.items || []).map(item =>
-      item.name + " × " + (item.quantity || 1)
+      (item.name || item.title || "Item") +
+      " × " +
+      (item.quantity || 1)
     ).join(", ");
 
     const total = document.createElement("strong");
-    total.textContent = "Total: ₹" + Number(order.total || 0);
+
+    total.textContent =
+      "Total: ₹" + Number(order.total || 0);
 
     card.append(heading, details, items, total);
+
     container.appendChild(card);
+
   });
-                     }
-                      
-document.getElementById("historyFilter").addEventListener("change", () => {
-  displayOrderHistory(latestOrders);
-});
-  
+
+}
+
+
+// HISTORY FILTER
+
+document.getElementById("historyFilter").addEventListener(
+  "change",
+  () => displayOrderHistory(latestOrders)
+);
+
+
+// DINE-IN TAB
+
 document.getElementById("dineInTab").addEventListener("click", () => {
+
   activeHistoryType = "dine-in";
 
-  document.getElementById("dineInTab").style.background = "#07545e";
-  document.getElementById("dineInTab").style.color = "white";
-
-  document.getElementById("takeawayTab").style.background = "#edf5f2";
-  document.getElementById("takeawayTab").style.color = "#07545e";
+  document.getElementById("dineInTab").classList.add("selected");
+  document.getElementById("takeawayTab").classList.remove("selected");
 
   displayOrderHistory(latestOrders);
+
 });
+
+
+// TAKEAWAY TAB
 
 document.getElementById("takeawayTab").addEventListener("click", () => {
+
   activeHistoryType = "takeaway";
 
-  document.getElementById("takeawayTab").style.background = "#07545e";
-  document.getElementById("takeawayTab").style.color = "white";
-
-  document.getElementById("dineInTab").style.background = "#edf5f2";
-  document.getElementById("dineInTab").style.color = "#07545e";
+  document.getElementById("takeawayTab").classList.add("selected");
+  document.getElementById("dineInTab").classList.remove("selected");
 
   displayOrderHistory(latestOrders);
-});
-  
 
-let salesChartInstance = null;
-let orderTypeChartInstance = null;
-let popularChartInstance = null;
-let statusChartInstance = null;
+});
+
+
+// BUSINESS ANALYTICS CHARTS
 
 function renderCharts(orders) {
-  if (typeof window.Chart === "undefined") {
-  alert("Chart.js is not loading. Please check your internet connection.");
-  return;
-  }
+
+  if (typeof window.Chart === "undefined") return;
 
   const today = new Date();
 
-  const getDateKey = date =>
-    date.toLocaleDateString("en-CA", {
-      timeZone: "Asia/Kolkata"
-    });
-
   const completed = orders.filter(
-    o => o.status === "completed" && o.createdAt?.toDate
+    order => order.status === "completed" &&
+    order.createdAt?.toDate
   );
 
-  // 1. Weekly sales
   const labels = [];
   const sales = [];
 
+  // WEEKLY SALES
+
   for (let i = 6; i >= 0; i--) {
+
     const day = new Date(today);
     day.setDate(today.getDate() - i);
 
-    const key = getDateKey(day);
-    labels.push(day.toLocaleDateString("en-IN", {
-      weekday: "short",
-      timeZone: "Asia/Kolkata"
-    }));
+    const key = dateKey(day);
 
-    const total = completed
-      .filter(o => getDateKey(o.createdAt.toDate()) === key)
-      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    labels.push(
+      day.toLocaleDateString("en-IN", {
+        weekday: "short",
+        timeZone: "Asia/Kolkata"
+      })
+    );
 
-    sales.push(total);
+    sales.push(
+      completed
+        .filter(order => dateKey(order.createdAt.toDate()) === key)
+        .reduce(
+          (sum, order) => sum + Number(order.total || 0),
+          0
+        )
+    );
+
   }
 
-  // 2. Order types (today)
-  const todayKey = getDateKey(today);
-  const todayOrders = orders.filter(
-    o => o.createdAt?.toDate &&
-    getDateKey(o.createdAt.toDate()) === todayKey
+  // ORDER TYPES
+
+  const todayKey = dateKey(today);
+
+  const todayOrdersList = orders.filter(
+    order =>
+      order.createdAt?.toDate &&
+      dateKey(order.createdAt.toDate()) === todayKey
   );
 
-  const dineIn = todayOrders.filter(
-    o => o.orderType === "dine-in"
+  const dineIn = todayOrdersList.filter(
+    order => order.orderType === "dine-in"
   ).length;
 
-  const takeaway = todayOrders.filter(
-    o => o.orderType === "takeaway"
+  const takeaway = todayOrdersList.filter(
+    order => order.orderType === "takeaway"
   ).length;
 
-  // 3. Top 5 selling items
+  // POPULAR ITEMS
+
   const itemCounts = {};
 
   completed.forEach(order => {
+
     (order.items || []).forEach(item => {
+
       const name = item.name || item.title || "Unknown";
-      itemCounts[name] = (itemCounts[name] || 0) +
+
+      itemCounts[name] =
+        (itemCounts[name] || 0) +
         Number(item.quantity || 1);
+
     });
+
   });
 
   const popular = Object.entries(itemCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
-  // 4. Today's order status
-  const statuses = ["pending", "preparing", "completed", "cancelled"];
+  // ORDER STATUS
+
+  const statuses = [
+    "pending",
+    "preparing",
+    "completed",
+    "cancelled"
+  ];
 
   const statusCounts = statuses.map(status =>
-    todayOrders.filter(
-      o => (o.status || "pending").toLowerCase() === status
+    todayOrdersList.filter(
+      order => (order.status || "pending").toLowerCase() === status
     ).length
   );
 
-  // Remove old charts before refreshing
-  [salesChartInstance, orderTypeChartInstance,
-   popularChartInstance, statusChartInstance].forEach(chart => {
+  // REMOVE OLD CHARTS
+
+  [
+    salesChartInstance,
+    orderTypeChartInstance,
+    popularChartInstance,
+    statusChartInstance
+  ].forEach(chart => {
     if (chart) chart.destroy();
   });
 
-  salesChartInstance = new window.Chart(
+  const gold = "#c6a45c";
+  const dark = "#29251e";
+
+
+  // WEEKLY SALES CHART
+
+  salesChartInstance = new Chart(
     document.getElementById("salesChart"),
     {
       type: "bar",
+
       data: {
         labels,
+
         datasets: [{
           label: "Completed Sales (₹)",
           data: sales,
-          backgroundColor: "#174c39",
+          backgroundColor: gold,
           borderRadius: 7
         }]
       },
+
       options: {
         responsive: true,
+        maintainAspectRatio: false,
+
         plugins: {
           legend: { display: false }
         },
+
         scales: {
           y: { beginAtZero: true }
         }
@@ -699,40 +1051,58 @@ function renderCharts(orders) {
     }
   );
 
-  orderTypeChartInstance = new window.Chart(
+
+  // ORDER TYPE CHART
+
+  orderTypeChartInstance = new Chart(
     document.getElementById("orderTypeChart"),
     {
       type: "doughnut",
+
       data: {
         labels: ["Dine-in", "Takeaway"],
+
         datasets: [{
           data: [dineIn, takeaway],
-          backgroundColor: ["#174c39", "#c6a875"]
+          backgroundColor: [dark, gold]
         }]
       },
-      options: { responsive: true }
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
     }
   );
 
-  popularChartInstance = new window.Chart(
+
+  // POPULAR ITEMS CHART
+
+  popularChartInstance = new Chart(
     document.getElementById("popularChart"),
     {
       type: "bar",
+
       data: {
         labels: popular.map(item => item[0]),
+
         datasets: [{
           label: "Quantity Sold",
           data: popular.map(item => item[1]),
-          backgroundColor: "#c6a875",
+          backgroundColor: gold,
           borderRadius: 7
         }]
       },
+
       options: {
         indexAxis: "y",
         responsive: true,
+        maintainAspectRatio: false,
+
         plugins: {
           legend: { display: false }
         },
+
         scales: {
           x: { beginAtZero: true }
         }
@@ -740,411 +1110,600 @@ function renderCharts(orders) {
     }
   );
 
-  statusChartInstance = new window.Chart(
+
+  // ORDER STATUS CHART
+
+  statusChartInstance = new Chart(
     document.getElementById("statusChart"),
     {
       type: "doughnut",
+
       data: {
-        labels: statuses.map(s =>
-          s.charAt(0).toUpperCase() + s.slice(1)
+        labels: statuses.map(
+          status => status.charAt(0).toUpperCase() + status.slice(1)
         ),
+
         datasets: [{
           data: statusCounts,
+
           backgroundColor: [
-            "#c6a875",
-            "#668b75",
-            "#174c39",
+            gold,
+            "#9b8968",
+            "#29251e",
             "#b56b62"
           ]
         }]
       },
-      options: { responsive: true }
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
     }
   );
-    }
-        
-  function showReport(orders) {
-    const now = new Date();
-    const today = now.toLocaleDateString("en-CA", {
-      timeZone: "Asia/Kolkata"
-    });
-    const month = today.slice(0, 7);
 
-    const datedOrders = orders.filter(order => {
-      if (!order.createdAt?.toDate) return false;
-      const date = order.createdAt.toDate();
-      return date.toLocaleDateString("en-CA", {
-        timeZone: "Asia/Kolkata"
-      }) === today;
-    });
+}
+  // COUNT BEST-SELLING ITEMS
 
-    const completed = orders.filter(order =>
-      order.status === "completed" && order.createdAt?.toDate
-    );
-
-    const todayCompleted = completed.filter(order =>
-      order.createdAt.toDate().toLocaleDateString("en-CA", {
-        timeZone: "Asia/Kolkata"
-      }) === today
-    );
-
-    const monthCompleted = completed.filter(order =>
-      order.createdAt.toDate().toLocaleDateString("en-CA", {
-        timeZone: "Asia/Kolkata"
-      }).slice(0, 7) === month
-    );
-
-    const sum = list => list.reduce(
-      (total, order) => total + Number(order.total || 0), 0
-    );
-
-    document.getElementById("todaySales").textContent =
-      "₹" + sum(todayCompleted).toFixed(0);
-
-    document.getElementById("monthSales").textContent =
-      "₹" + sum(monthCompleted).toFixed(0);
-
-    document.getElementById("todayOrders").textContent =
-      datedOrders.length;
-
-    const itemCounts = {};
-
-    completed.forEach(order => {
-      order.items?.forEach(item => {
-        const name = item.name || "Unknown item";
-        itemCounts[name] =
-          (itemCounts[name] || 0) + Number(item.quantity || 0);
-      });
-    });
-
-    const ranked = Object.entries(itemCounts)
-      .sort((a, b) => b[1] - a[1]);
-
-    document.getElementById("bestItem").textContent =
-      ranked.length ? ranked[0][0] : "—";
-
-    
 function countItems(orderList) {
+
   const counts = {};
 
   orderList.forEach(order => {
+
     (order.items || []).forEach(item => {
+
       const name = item.name || item.title || "Unknown item";
-      counts[name] = (counts[name] || 0) +
+
+      counts[name] =
+        (counts[name] || 0) +
         Number(item.quantity || 1);
+
     });
+
   });
 
   return Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3);
+
 }
 
+
+// DISPLAY TOP ITEMS
+
 function displayTopItems(elementId, ranking) {
+
   const list = document.getElementById(elementId);
+
   list.innerHTML = "";
 
   if (!ranking.length) {
+
     const li = document.createElement("li");
     li.textContent = "No completed sales yet.";
+
     list.appendChild(li);
     return;
+
   }
 
   ranking.forEach(([name, quantity]) => {
+
     const li = document.createElement("li");
+
     li.textContent = `${name} — ${quantity} sold`;
+
     list.appendChild(li);
+
   });
+
 }
 
-displayTopItems("todayTopItems", countItems(todayCompleted));
-displayTopItems("monthTopItems", countItems(monthCompleted));
-    
+
+// SHOW BUSINESS REPORT
+
+function showReport(orders) {
+
+  const today = dateKey(new Date());
+  const month = today.slice(0, 7);
+
+  const datedOrders = orders.filter(order =>
+    order.createdAt?.toDate &&
+    dateKey(order.createdAt.toDate()) === today
+  );
+
+  const completed = orders.filter(order =>
+    order.status === "completed" &&
+    order.createdAt?.toDate
+  );
+
+  const todayCompleted = completed.filter(order =>
+    dateKey(order.createdAt.toDate()) === today
+  );
+
+  const monthCompleted = completed.filter(order =>
+    dateKey(order.createdAt.toDate()).slice(0, 7) === month
+  );
+
+  const sum = list => list.reduce(
+    (total, order) => total + Number(order.total || 0),
+    0
+  );
+
+  document.getElementById("todaySales").textContent =
+    "₹" + sum(todayCompleted).toFixed(0);
+
+  document.getElementById("monthSales").textContent =
+    "₹" + sum(monthCompleted).toFixed(0);
+
+  document.getElementById("todayOrders").textContent =
+    datedOrders.length;
+
+  const ranked = countItems(completed);
+
+  document.getElementById("bestItem").textContent =
+    ranked.length ? ranked[0][0] : "—";
+
+  displayTopItems(
+    "todayTopItems",
+    countItems(todayCompleted)
+  );
+
+  displayTopItems(
+    "monthTopItems",
+    countItems(monthCompleted)
+  );
+
+  document.getElementById("reportTotal").textContent =
+    datedOrders.length;
+
+  document.getElementById("reportCompleted").textContent =
+    datedOrders.filter(
+      o => (o.status || "").toLowerCase() === "completed"
+    ).length;
+
+  document.getElementById("reportPending").textContent =
+    datedOrders.filter(
+      o => (o.status || "").toLowerCase() === "pending"
+    ).length;
+
+  document.getElementById("reportCancelled").textContent =
+    datedOrders.filter(
+      o => (o.status || "").toLowerCase() === "cancelled"
+    ).length;
+
+  document.getElementById("reportDineIn").textContent =
+    datedOrders.filter(
+      o => o.orderType === "dine-in"
+    ).length;
+
+  document.getElementById("reportTakeaway").textContent =
+    datedOrders.filter(
+      o => o.orderType === "takeaway"
+    ).length;
+
+  document.getElementById("reportSales").textContent =
+    "₹" + sum(todayCompleted).toFixed(0);
+
+}
 
 
-const todayPending = datedOrders.filter(
-  o => (o.status || "").toLowerCase() === "pending"
-).length;
+// MENU MANAGEMENT
 
-const todayCompletedCount = datedOrders.filter(
-  o => (o.status || "").toLowerCase() === "completed"
-).length;
+function renderMenuItems() {
 
-const todayCancelled = datedOrders.filter(
-  o => (o.status || "").toLowerCase() === "cancelled"
-).length;
-
-const todayDineIn = datedOrders.filter(
-  o => o.orderType === "dine-in"
-).length;
-
-const todayTakeaway = datedOrders.filter(
-  o => o.orderType === "takeaway"
-).length;
-
-document.getElementById("reportTotal").textContent = datedOrders.length;
-document.getElementById("reportCompleted").textContent = todayCompletedCount;
-document.getElementById("reportPending").textContent = todayPending;
-document.getElementById("reportCancelled").textContent = todayCancelled;
-document.getElementById("reportDineIn").textContent = todayDineIn;
-document.getElementById("reportTakeaway").textContent = todayTakeaway;
-document.getElementById("reportSales").textContent =
-  "₹" + sum(todayCompleted).toFixed(0);
-    
-  }
-  function renderMenuItems() {
   const container = document.getElementById("menuItemsList");
+
+  const searchText = document.getElementById("menuSearchInput")
+    .value.trim().toLowerCase();
+
   container.innerHTML = "";
 
-  if (!menuItems.length) {
-    container.textContent = "No menu items found yet.";
+  const filteredItems = menuItems.filter(item =>
+
+    (item.name || "").toLowerCase().includes(searchText) ||
+
+    (item.category || "").toLowerCase().includes(searchText)
+
+  );
+
+  if (!filteredItems.length) {
+
+    container.textContent = menuItems.length
+      ? "No matching menu items found."
+      : "No menu items found yet.";
+
     return;
+
   }
 
-  const searchText =
-  document.getElementById("menuSearchInput").value.trim().toLowerCase();
+  filteredItems.forEach(item => {
 
-const filteredItems = menuItems.filter(item =>
-  (item.name || "").toLowerCase().includes(searchText) ||
-  (item.category || "").toLowerCase().includes(searchText)
-);
-
-filteredItems.forEach(item => {
     const card = document.createElement("div");
-
-    card.style.cssText =
-      "padding:14px;margin:10px 0;border:1px solid #e4e9df;border-radius:10px;background:white;";
+    card.className = "menu-item-card";
 
     const name = document.createElement("h3");
     name.textContent = item.name || "Unnamed item";
 
     const details = document.createElement("p");
+
     details.textContent =
-      "₹" + item.price + " | " +
-      (item.category || "Other") + " | " +
-      (item.type || "Veg");
+      "₹" + Number(item.price || 0) +
+      " | " + (item.category || "Other") +
+      " | " + (item.type || "Veg");
 
     const status = document.createElement("p");
+
     status.textContent =
       item.available === false ? "Out of Stock" : "Available";
 
+    const actions = document.createElement("div");
+    actions.className = "menu-actions";
+
+
+    // EDIT ITEM
+
     const edit = document.createElement("button");
+
+    edit.type = "button";
     edit.textContent = "Edit";
+
     edit.onclick = () => {
+
       editingMenuId = item.id;
-      document.getElementById("menuItemName").value = item.name || "";
-      document.getElementById("menuItemPrice").value = item.price || "";
-      document.getElementById("menuItemCategory").value = item.category || "";
-      document.getElementById("menuItemType").value = item.type || "Veg";
-      document.getElementById("menuItemImage").value = item.imageUrl || "";
-      document.getElementById("saveMenuItem").textContent = "Update Menu Item";
+
+      document.getElementById("menuItemName").value =
+        item.name || "";
+
+      document.getElementById("menuItemPrice").value =
+        item.price ?? "";
+
+      document.getElementById("menuItemCategory").value =
+        item.category || "";
+
+      document.getElementById("menuItemType").value =
+        item.type || "Veg";
+
+      document.getElementById("menuItemImage").value =
+        item.imageUrl || "";
+
+      document.getElementById("saveMenuItem").textContent =
+        "Update Menu Item";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
     };
+
+
+    // AVAILABLE / OUT OF STOCK
 
     const toggle = document.createElement("button");
+
+    toggle.type = "button";
+
     toggle.textContent =
-      item.available === false ? "Mark Available" : "Mark Out of Stock";
+      item.available === false
+        ? "Mark Available"
+        : "Mark Out of Stock";
 
     toggle.onclick = async () => {
+
       try {
-        await updateDoc(doc(db, "menu", item.id), {
-          available: item.available === false,
-          updatedAt: serverTimestamp()
-        });
+
+        await updateDoc(
+          doc(db, "menu", item.id),
+          {
+            available: item.available === false,
+            updatedAt: serverTimestamp()
+          }
+        );
+
       } catch (error) {
-        alert(error.message);
+
+        document.getElementById("menuMessage").textContent =
+          "Update failed: " + error.message;
+
       }
+
     };
 
+
+    // DELETE ITEM
+
     const remove = document.createElement("button");
+
+    remove.type = "button";
     remove.textContent = "Delete";
-    remove.style.background = "#a33";
+    remove.className = "delete-btn";
 
     remove.onclick = async () => {
+
       if (!confirm("Delete " + item.name + "?")) return;
 
       try {
+
         await deleteDoc(doc(db, "menu", item.id));
+
       } catch (error) {
-        alert(error.message);
+
+        document.getElementById("menuMessage").textContent =
+          "Delete failed: " + error.message;
+
       }
+
     };
 
-    card.append(name, details, status, edit, toggle, remove);
+    actions.append(edit, toggle, remove);
+
+    card.append(name, details, status, actions);
+
     container.appendChild(card);
+
   });
+
+}
+
+
+// MENU SEARCH
+
+document.getElementById("menuSearchBtn").addEventListener(
+  "click",
+  renderMenuItems
+);
+
+document.getElementById("menuSearchInput").addEventListener(
+  "input",
+  renderMenuItems
+);
+
+document.getElementById("menuSearchInput").addEventListener(
+  "keydown",
+  event => {
+    if (event.key === "Enter") renderMenuItems();
   }
-  // MENU SEARCH BUTTON
-document.getElementById("menuSearchBtn").addEventListener("click", () => {
-  renderMenuItems();
-});
+);
 
-// SEARCH USING ENTER KEY
-document.getElementById("menuSearchInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    renderMenuItems();
-  }
-});
-  // MENU MANAGEMENT - SAVE ITEMS
 
-document.getElementById("saveMenuItem").addEventListener("click", async () => {
-  const message = document.getElementById("menuMessage");
-  const button = document.getElementById("saveMenuItem");
+// ADD OR UPDATE MENU ITEM
 
-  const name = document.getElementById("menuItemName").value.trim();
-  const price = Number(document.getElementById("menuItemPrice").value);
-  const category = document.getElementById("menuItemCategory").value.trim();
-  const type = document.getElementById("menuItemType").value;
-  const imageUrl = document.getElementById("menuItemImage").value.trim();
+document.getElementById("saveMenuItem").addEventListener(
+  "click",
+  async () => {
 
-  if (!name || !category || !Number.isFinite(price) || price <= 0) {
-    message.textContent = "Please enter a valid name, price and category.";
-    return;
-  }
+    const msg = document.getElementById("menuMessage");
+    const button = document.getElementById("saveMenuItem");
 
-  button.disabled = true;
-  message.textContent = "Saving menu item...";
+    const name = document.getElementById("menuItemName").value.trim();
 
-  try {
-    const data = {
-      name,
-      price,
-      category,
-      type,
-      imageUrl,
-      updatedAt: serverTimestamp()
-    };
+    const price = Number(
+      document.getElementById("menuItemPrice").value
+    );
 
-    if (editingMenuId) {
-      await updateDoc(doc(db, "menu", editingMenuId), data);
-      message.textContent = "Menu item updated successfully!";
-    } else {
-      await addDoc(collection(db, "menu"), {
-        ...data,
-        available: true,
-        createdAt: serverTimestamp()
-      });
-      message.textContent = "Menu item added successfully!";
-    }
+    const category = document.getElementById("menuItemCategory")
+      .value.trim();
 
-    editingMenuId = null;
+    const type = document.getElementById("menuItemType").value;
 
-    document.getElementById("menuItemName").value = "";
-    document.getElementById("menuItemPrice").value = "";
-    document.getElementById("menuItemCategory").value = "";
-    document.getElementById("menuItemType").value = "Veg";
-    document.getElementById("menuItemImage").value = "";
+    const imageUrl = document.getElementById("menuItemImage")
+      .value.trim();
 
-    button.textContent = "+ Add Menu Item";
+    if (
+      !name ||
+      !category ||
+      !Number.isFinite(price) ||
+      price <= 0
+    ) {
 
-  } catch (error) {
-    message.textContent = "Save failed: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
-  // IMPORT EXISTING TWILIGHT MENU
+      msg.textContent =
+        "Please enter a valid name, price and category.";
 
-document.getElementById("importMenuBtn").addEventListener("click", async () => {
-  const button = document.getElementById("importMenuBtn");
-  const message = document.getElementById("menuMessage");
-
-  if (!confirm("Import all 50 Twilight menu items?")) return;
-
-  button.disabled = true;
-  message.textContent = "Importing menu...";
-
-  try {
-    const existing = await getDocs(collection(db, "menu"));
-
-    if (!existing.empty) {
-      message.textContent = "Import stopped: Menu already contains items.";
       return;
+
     }
 
-    const foods = [
-      ["Veg Manchow Soup",79,"Soups","Veg"],
-      ["Chicken Manchow Soup",99,"Soups","Non-Veg"],
-      ["Pasta Veg with Alfredo Sauce",179,"Pasta","Veg"],
-      ["Pasta Chicken with Alfredo Sauce",229,"Pasta","Non-Veg"],
-      ["Classic Veg Grill Sandwich",109,"Sandwiches","Veg"],
-      ["Classic Chicken Grill Sandwich",139,"Sandwiches","Non-Veg"],
-      ["Classic Veg Burger",109,"Burgers","Veg"],
-      ["Classic Chicken Burger",139,"Burgers","Non-Veg"],
-      ["Veg Momos",89,"Momos","Veg"],
-      ["Chicken Fried Momos",129,"Momos","Non-Veg"],
-      ["Classic Veg Soupy Maggie",69,"Maggie","Veg"],
-      ["Classic Egg Soupy Maggie",79,"Maggie","Egg"],
-      ["Classic Chicken Soupy Maggie",119,"Maggie","Non-Veg"],
-      ["Thread Paneer (2pcs)",139,"Veg Starters","Veg"],
-      ["Palak Cheese Balls (8pcs)",139,"Veg Starters","Veg"],
-      ["Crispy Chilly Potato",149,"Veg Starters","Veg"],
-      ["Retro Gobi",169,"Veg Starters","Veg"],
-      ["Crispy Corn",169,"Veg Starters","Veg"],
-      ["Thread Chicken (2pcs)",139,"Chicken Starters","Non-Veg"],
-      ["Chilli Wings (6pcs)",229,"Chicken Starters","Non-Veg"],
-      ["Drums of Heaven (5pcs)",249,"Chicken Starters","Non-Veg"],
-      ["Peri Peri Chicken",249,"Chicken Starters","Non-Veg"],
-      ["Mangolean Chicken",249,"Chicken Starters","Non-Veg"],
-      ["Retro Chicken",249,"Chicken Starters","Non-Veg"],
-      ["Spicy Yogurt Chicken",249,"Chicken Starters","Non-Veg"],
-      ["Saucy Toss Pepper Chicken",259,"Chicken Starters","Non-Veg"],
-      ["David Chicken",279,"Chicken Starters","Non-Veg"],
-      ["Bagara with Gutti Vankaya",189,"Bagara Specials","Veg"],
-      ["Bagara with Konaseema Kodi Vepudu",210,"Bagara Specials","Non-Veg"],
-      ["Bagara with Chicken Joint",249,"Bagara Specials","Non-Veg"],
-      ["Bagara with Mughlai Chicken",289,"Bagara Specials","Non-Veg"],
-      ["Bagara with Prawns Fry",289,"Bagara Specials","Non-Veg"],
-      ["Retro Prawns",299,"Fish & Prawns","Non-Veg"],
-      ["Loose Prawns",329,"Fish & Prawns","Non-Veg"],
-      ["Retro Fish",299,"Fish & Prawns","Non-Veg"],
-      ["Apollo Fish",299,"Fish & Prawns","Non-Veg"],
-      ["David Fish",339,"Fish & Prawns","Non-Veg"],
-      ["Curd Rice",119,"Rice","Veg"],
-      ["Plain Omelete",79,"Egg Starters","Egg"],
-      ["Bread Omelete",99,"Egg Starters","Egg"],
-      ["Retro Egg",179,"Egg Starters","Egg"],
-      ["Spicy Yogurt Egg",179,"Egg Starters","Egg"],
-      ["French Fries",79,"Fries","Veg"],
-      ["Peri Peri Fries",89,"Fries","Veg"],
-      ["Veg Fried Rice",90,"Fried Rice","Veg"],
-      ["Egg Fried Rice",129,"Fried Rice","Egg"],
-      ["Chicken Fried Rice",159,"Fried Rice","Non-Veg"],
-      ["Veg Noodles",90,"Noodles","Veg"],
-      ["Egg Noodles",129,"Noodles","Egg"],
-      ["Chicken Noodles",159,"Noodles","Non-Veg"]
-    ];
+    button.disabled = true;
+    msg.textContent = "Saving menu item...";
 
-    const batch = writeBatch(db);
+    try {
 
-    foods.forEach(([name, price, category, type]) => {
-      const itemRef = doc(collection(db, "menu"));
-
-      batch.set(itemRef, {
+      const data = {
         name,
         price,
         category,
         type,
-        imageUrl: "",
-        available: true,
-        createdAt: serverTimestamp(),
+        imageUrl,
         updatedAt: serverTimestamp()
-      });
-    });
+      };
 
-    await batch.commit();
+      if (editingMenuId) {
 
-    message.textContent = "Successfully imported " + foods.length + " menu items!";
-    button.textContent = "Menu Imported";
+        await updateDoc(
+          doc(db, "menu", editingMenuId),
+          data
+        );
 
-  } catch (error) {
-    message.textContent = "Import failed: " + error.message;
-  } finally {
-    button.disabled = false;
+        msg.textContent = "Menu item updated successfully!";
+
+      } else {
+
+        await addDoc(
+          collection(db, "menu"),
+          {
+            ...data,
+            available: true,
+            createdAt: serverTimestamp()
+          }
+        );
+
+        msg.textContent = "Menu item added successfully!";
+
+      }
+
+      editingMenuId = null;
+
+      document.getElementById("menuItemName").value = "";
+      document.getElementById("menuItemPrice").value = "";
+      document.getElementById("menuItemCategory").value = "";
+      document.getElementById("menuItemType").value = "Veg";
+      document.getElementById("menuItemImage").value = "";
+
+      button.textContent = "+ Add Menu Item";
+
+    } catch (error) {
+
+      msg.textContent = "Save failed: " + error.message;
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
   }
-});
+);
+
+
+// IMPORT EXISTING TWILIGHT MENU
+
+document.getElementById("importMenuBtn").addEventListener(
+  "click",
+  async () => {
+
+    const button = document.getElementById("importMenuBtn");
+    const msg = document.getElementById("menuMessage");
+
+    if (!confirm(
+      "Import the existing Twilight menu items? This only works if the menu collection is empty."
+    )) return;
+
+    button.disabled = true;
+    msg.textContent = "Checking menu collection...";
+
+    try {
+
+      const existing = await getDocs(collection(db, "menu"));
+
+      if (!existing.empty) {
+
+        msg.textContent =
+          "Import stopped: Menu already contains items. Nothing was changed.";
+
+        return;
+
+      }
+
+      const foods = [
+
+        ["Veg Manchow Soup",79,"Soups","Veg"],
+        ["Chicken Manchow Soup",99,"Soups","Non-Veg"],
+
+        ["Pasta Veg with Alfredo Sauce",179,"Pasta","Veg"],
+        ["Pasta Chicken with Alfredo Sauce",229,"Pasta","Non-Veg"],
+
+        ["Classic Veg Grill Sandwich",109,"Sandwiches","Veg"],
+        ["Classic Chicken Grill Sandwich",139,"Sandwiches","Non-Veg"],
+
+        ["Classic Veg Burger",109,"Burgers","Veg"],
+        ["Classic Chicken Burger",139,"Burgers","Non-Veg"],
+
+        ["Veg Momos",89,"Momos","Veg"],
+        ["Chicken Fried Momos",129,"Momos","Non-Veg"],
+
+        ["Classic Veg Soupy Maggie",69,"Maggie","Veg"],
+        ["Classic Egg Soupy Maggie",79,"Maggie","Egg"],
+        ["Classic Chicken Soupy Maggie",119,"Maggie","Non-Veg"],
+
+        ["Thread Paneer (2pcs)",139,"Veg Starters","Veg"],
+        ["Palak Cheese Balls (8pcs)",139,"Veg Starters","Veg"],
+        ["Crispy Chilly Potato",149,"Veg Starters","Veg"],
+        ["Retro Gobi",169,"Veg Starters","Veg"],
+        ["Crispy Corn",169,"Veg Starters","Veg"],
+
+        ["Thread Chicken (2pcs)",139,"Chicken Starters","Non-Veg"],
+        ["Chilli Wings (6pcs)",229,"Chicken Starters","Non-Veg"],
+        ["Drums of Heaven (5pcs)",249,"Chicken Starters","Non-Veg"],
+        ["Peri Peri Chicken",249,"Chicken Starters","Non-Veg"],
+        ["Mangolean Chicken",249,"Chicken Starters","Non-Veg"],
+        ["Retro Chicken",249,"Chicken Starters","Non-Veg"],
+        ["Spicy Yogurt Chicken",249,"Chicken Starters","Non-Veg"],
+        ["Saucy Toss Pepper Chicken",259,"Chicken Starters","Non-Veg"],
+        ["David Chicken",279,"Chicken Starters","Non-Veg"],
+
+        ["Bagara with Gutti Vankaya",189,"Bagara Specials","Veg"],
+        ["Bagara with Konaseema Kodi Vepudu",210,"Bagara Specials","Non-Veg"],
+        ["Bagara with Chicken Joint",249,"Bagara Specials","Non-Veg"],
+        ["Bagara with Mughlai Chicken",289,"Bagara Specials","Non-Veg"],
+        ["Bagara with Prawns Fry",289,"Bagara Specials","Non-Veg"],
+
+        ["Retro Prawns",299,"Fish & Prawns","Non-Veg"],
+        ["Loose Prawns",329,"Fish & Prawns","Non-Veg"],
+        ["Retro Fish",299,"Fish & Prawns","Non-Veg"],
+        ["Apollo Fish",299,"Fish & Prawns","Non-Veg"],
+        ["David Fish",339,"Fish & Prawns","Non-Veg"],
+
+        ["Curd Rice",119,"Rice","Veg"],
+
+        ["Plain Omelete",79,"Egg Starters","Egg"],
+        ["Bread Omelete",99,"Egg Starters","Egg"],
+        ["Retro Egg",179,"Egg Starters","Egg"],
+        ["Spicy Yogurt Egg",179,"Egg Starters","Egg"],
+
+        ["French Fries",79,"Fries","Veg"],
+        ["Peri Peri Fries",89,"Fries","Veg"],
+
+        ["Veg Fried Rice",90,"Fried Rice","Veg"],
+        ["Egg Fried Rice",129,"Fried Rice","Egg"],
+        ["Chicken Fried Rice",159,"Fried Rice","Non-Veg"],
+
+        ["Veg Noodles",90,"Noodles","Veg"],
+        ["Egg Noodles",129,"Noodles","Egg"],
+        ["Chicken Noodles",159,"Noodles","Non-Veg"]
+
+      ];
+
+      const batch = writeBatch(db);
+
+      foods.forEach(([name, price, category, type]) => {
+
+        const itemRef = doc(collection(db, "menu"));
+
+        batch.set(itemRef, {
+          name,
+          price,
+          category,
+          type,
+          imageUrl: "",
+          available: true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+      });
+
+      await batch.commit();
+
+      msg.textContent =
+        "Successfully imported " + foods.length + " menu items!";
+
+      button.textContent = "Menu Imported";
+
+    } catch (error) {
+
+      msg.textContent = "Import failed: " + error.message;
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
+  }
+);
+
 </script>
-
 </body>
-      </html>
-
+</html>
